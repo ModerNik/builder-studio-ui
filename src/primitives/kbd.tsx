@@ -26,7 +26,6 @@ function Shortcut({
   return (
     <kbd
       data-slot="shortcut"
-      aria-label={parts.join(' ')}
       className={cn('inline-flex items-center gap-0.5 font-sans', className)}
       {...props}
     >
@@ -35,6 +34,7 @@ function Shortcut({
           {k}
         </Kbd>
       ))}
+      <span className="sr-only">{parts.join(' ')}</span>
     </kbd>
   )
 }

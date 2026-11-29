@@ -36,7 +36,7 @@ function ButtonSection(): ReactElement {
             <tr className="text-2xs text-fg-muted">
               {['', 'Rest', 'Hover', 'Pressed', 'Focus', 'Disabled', 'Loading'].map((h) => (
                 <th key={h} className="text-start font-medium">
-                  {h}
+                  {h || <span className="sr-only">Variant</span>}
                 </th>
               ))}
             </tr>

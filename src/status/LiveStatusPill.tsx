@@ -33,7 +33,15 @@ export function LiveStatusPill({
       )}
       <span className="truncate">{label}</span>
       {detail !== undefined && (
-        <span className="font-mono text-2xs text-fg-muted tabular-nums">{detail}</span>
+        <span
+          className={cn(
+            'font-mono text-2xs tabular-nums',
+            // muted text is below 4.5:1 on the accent fill
+            live ? 'text-fg-secondary' : 'text-fg-muted'
+          )}
+        >
+          {detail}
+        </span>
       )}
     </>
   )

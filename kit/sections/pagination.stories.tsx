@@ -15,11 +15,21 @@ function PaginationSection(): ReactElement {
         <Pagination page={page} pageCount={20} onPageChange={setPage} />
       </Specimen>
       <Specimen label="few pages, first page">
-        <Pagination page={few} pageCount={3} onPageChange={setFew} />
+        <Pagination
+          aria-label="Pagination, few pages"
+          page={few}
+          pageCount={3}
+          onPageChange={setFew}
+        />
       </Specimen>
       <Specimen label="RTL">
         <div dir="rtl">
-          <Pagination page={2} pageCount={4} onPageChange={() => {}} />
+          <Pagination
+            aria-label="Pagination, right to left"
+            page={2}
+            pageCount={4}
+            onPageChange={() => {}}
+          />
         </div>
       </Specimen>
     </Specimens>

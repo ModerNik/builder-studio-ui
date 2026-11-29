@@ -50,6 +50,7 @@ function RemovableChip({
     <span
       data-slot="chip"
       data-disabled={disabled || undefined}
+      aria-disabled={disabled || undefined}
       className={cn(
         chipBase,
         'border-border-default bg-surface-hover pe-0.5 text-fg data-disabled:opacity-50',

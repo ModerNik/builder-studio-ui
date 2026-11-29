@@ -123,10 +123,8 @@ export function CoordinateReadout({
   return (
     <span className={cn('inline-flex min-w-0 items-center gap-2', className)}>
       {label && <span className="text-sm text-fg-muted">{label}</span>}
-      <span
-        className="inline-flex items-center gap-2 font-mono text-sm tabular-nums"
-        aria-label={`${label ? `${label}: ` : ''}x ${value[0]}, y ${value[1]}, z ${value[2]}`}
-      >
+      <span className="inline-flex items-center gap-2 font-mono text-sm tabular-nums">
+        <span className="sr-only">{`x ${value[0]}, y ${value[1]}, z ${value[2]}`}</span>
         {AXES.map(([axis, cls], i) => (
           <span key={axis} aria-hidden>
             <span className={cls}>{axis}</span> {value[i]}

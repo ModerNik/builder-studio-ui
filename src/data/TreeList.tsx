@@ -133,11 +133,26 @@ export function TreeList({
             <span className="flex min-w-0 flex-1 flex-col py-1">
               <span className="truncate">{item.label}</span>
               {item.detail && (
-                <span className="truncate font-mono text-xs text-fg-muted">{item.detail}</span>
+                <span
+                  className={cn(
+                    'truncate font-mono text-xs',
+                    // muted text is below 4.5:1 on the selected row
+                    isSelected ? 'text-fg-secondary' : 'text-fg-muted'
+                  )}
+                >
+                  {item.detail}
+                </span>
               )}
             </span>
             {item.meta !== undefined && (
-              <span className="shrink-0 text-sm text-fg-muted tabular-nums">{item.meta}</span>
+              <span
+                className={cn(
+                  'shrink-0 text-sm tabular-nums',
+                  isSelected ? 'text-fg-secondary' : 'text-fg-muted'
+                )}
+              >
+                {item.meta}
+              </span>
             )}
           </div>
         )

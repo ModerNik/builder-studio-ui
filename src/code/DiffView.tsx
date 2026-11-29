@@ -36,6 +36,8 @@ const skin = (dark: boolean): ReturnType<typeof EditorView.theme> =>
       },
       '.cm-deletedChunk .cm-deletedText, .cm-deletedText': {
         background: 'color-mix(in oklab, var(--diff-removed-mark) 30%, transparent)',
+        // fg-secondary drops below 4.5:1 on the mark
+        color: 'var(--fg)',
         textDecoration: 'none'
       },
       '.cm-changeGutter': { width: '0.1875rem', paddingLeft: '0' },
@@ -96,12 +98,13 @@ export function DiffView({
             highlightChanges: true,
             collapseUnchanged: collapse ? { margin: 3, minSize: 6 } : undefined
           }),
+          EditorView.contentAttributes.of({ 'aria-label': label }),
           skin(dark)
         ]
       })
     })
     return () => view.destroy()
-  }, [before, after, numbers, collapse, dark])
+  }, [before, after, label, numbers, collapse, dark])
   return (
     <div
       ref={host}

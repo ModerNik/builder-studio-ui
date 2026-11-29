@@ -3,6 +3,7 @@
 import * as React from 'react'
 import { Slider as SliderPrimitive } from 'radix-ui'
 import { cn } from '../lib/utils.js'
+import { useFieldControl } from './field.js'
 
 type SliderProps = React.ComponentProps<typeof SliderPrimitive.Root> & {
   /** Shows the current value after the track, formatted by formatValue. */
@@ -31,6 +32,8 @@ function Slider({
   'aria-valuetext': ariaValueText,
   ...props
 }: SliderProps): React.ReactElement {
+  // a <label for> cannot name a role="slider" span, so the thumbs point at the Field label by id
+  const field = useFieldControl<{ id?: string; 'aria-describedby'?: string }>({})
   const [own, setOwn] = React.useState(() =>
     Array.isArray(defaultValue) ? defaultValue : [min, max]
   )
@@ -91,6 +94,8 @@ function Slider({
           data-slot="slider-thumb"
           key={index}
           aria-label={ariaLabel}
+          aria-labelledby={ariaLabel || !field.id ? undefined : `${field.id}-label`}
+          aria-describedby={field['aria-describedby']}
           aria-valuetext={ariaValueText ?? (formatValue ? text(v) : undefined)}
           className="focus-ring relative z-10 block size-3.5 shrink-0 rounded-full border-2 border-accent-solid bg-surface-panel shadow-sm transition-[border-color] duration-fast ease-standard before:absolute before:-inset-2 before:content-[''] can-hover:border-accent-solid-hover data-disabled:border-border-strong"
         />

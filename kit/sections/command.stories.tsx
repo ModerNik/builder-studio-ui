@@ -88,7 +88,7 @@ function CommandSection(): ReactElement {
         <Specimen label="loading" className="w-80">
           <Command className="border border-border-default">
             <CommandInput placeholder="Searching docs" loading />
-            <CommandList>
+            <CommandList aria-busy>
               <CommandEmpty>Searching…</CommandEmpty>
             </CommandList>
           </Command>
