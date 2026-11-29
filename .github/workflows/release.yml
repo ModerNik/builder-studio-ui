@@ -1,0 +1,49 @@
+# A pushed vX.Y.Z tag on main checks the package, publishes it to npm through trusted publishing (OIDC, no stored
+# token, provenance attached) and leaves a draft GitHub release for the hand-written notes.
+# Pull requests are checked by ci.yml; this is the only release pipeline.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write # drafts the GitHub release
+  id-token: write # npm trusted publishing
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Tag triggers can't filter by branch; behind/identical means the tagged commit is already in main
+      - name: Tag is on main
+        run: |
+          status=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$GITHUB_SHA" --jq .status)
+          case "$status" in identical | behind) ;; *) echo "$GITHUB_REF_NAME is not on main ($status)"; exit 1 ;; esac
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/checkout@v4
+      # Node 24 ships npm 11, which trusted publishing needs (11.5.1 or later)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Tag matches package.json
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      # the first version is published by hand (npm needs the package to exist before it trusts this workflow),
+      # so a version already on npm is skipped and the run still drafts its release
+      - name: Publish to npm
+        run: |
+          if [ -n "$(npm view "builder-studio-ui@${GITHUB_REF_NAME#v}" version 2>/dev/null)" ]; then
+            echo "${GITHUB_REF_NAME#v} is already on npm"
+          else
+            npm publish --provenance --access public
+          fi
+      - name: Draft release
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "${GITHUB_REF_NAME#v}"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,30 @@
+name: ci
+# Lint, typecheck, tests (unit and every story in Chromium) and a package dry run on every pull request;
+# the release pipeline (release.yml) runs on v* tags.
+on:
+  pull_request:
+    branches: [development, main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      # the story tests render every story in Chromium and fail on accessibility violations
+      - run: npx playwright install --with-deps chromium
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build-storybook
+      # prepack builds dist/; the listing shows what a publish would ship
+      - run: npm pack --dry-run
