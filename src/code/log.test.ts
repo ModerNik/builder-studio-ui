@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { findLines, follow, isNearBottom, lineTone, splitMatches, unseen, type Follow } from './log'
+import {
+  findLines,
+  follow,
+  isNearBottom,
+  lineTone,
+  splitMatches,
+  unseen,
+  type Follow
+} from './log.js'
 
 describe('isNearBottom', () => {
   it('treats a few pixels from the end as the bottom', () => {

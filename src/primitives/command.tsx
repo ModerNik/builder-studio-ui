@@ -1,16 +1,12 @@
+'use client'
+
 import * as React from 'react'
 import { Command as CommandPrimitive } from 'cmdk'
 import { SearchIcon } from 'lucide-react'
-import { cn } from '@/shared/lib/utils'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle
-} from '@/shared/ui/primitives/dialog'
-import { menuSeparator, menuShortcut } from '@/shared/ui/primitives/menu-styles'
-import { Spinner } from '@/shared/ui/primitives/spinner'
+import { cn } from '../lib/utils.js'
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './dialog.js'
+import { menuSeparator, menuShortcut } from './menu-styles.js'
+import { Spinner } from './spinner.js'
 
 function Command({
   className,
@@ -100,7 +96,10 @@ function CommandList({
   return (
     <CommandPrimitive.List
       data-slot="command-list"
-      className={cn('max-h-[18.75rem] scroll-py-1 overflow-x-hidden overflow-y-auto p-1', className)}
+      className={cn(
+        'max-h-[18.75rem] scroll-py-1 overflow-x-hidden overflow-y-auto p-1',
+        className
+      )}
       {...props}
     />
   )
@@ -181,7 +180,10 @@ function CommandItem({
   )
 }
 
-function CommandShortcut({ className, ...props }: React.ComponentProps<'span'>): React.ReactElement {
+function CommandShortcut({
+  className,
+  ...props
+}: React.ComponentProps<'span'>): React.ReactElement {
   return <span data-slot="command-shortcut" className={cn(menuShortcut, className)} {...props} />
 }
 

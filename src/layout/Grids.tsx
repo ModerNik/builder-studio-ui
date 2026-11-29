@@ -1,7 +1,9 @@
+'use client'
+
 // Collection layouts, all sized by their own width: CardGrid (Gallery), Masonry (References) and
 // LaneColumns (Variants), which shares the width when lanes fit and scrolls with snap when they do not.
 import type { ComponentProps, ReactElement } from 'react'
-import { cn } from '@/shared/lib/utils'
+import { cn } from '../lib/utils.js'
 
 /** Auto-fill cards at least `min` wide (a CSS length). */
 export function CardGrid({

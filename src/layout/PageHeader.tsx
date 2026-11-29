@@ -1,9 +1,11 @@
+'use client'
+
 // A screen's header: back link, title, meta, an optional field and actions. It wraps rather than squeezes,
 // so a field (Review's round question) keeps a usable width and drops to its own row when room runs out.
 import type { ReactElement, ReactNode } from 'react'
 import { ArrowLeft } from 'lucide-react'
-import { cn } from '@/shared/lib/utils'
-import { IconButton } from '@/shared/ui/common/parts'
+import { cn } from '../lib/utils.js'
+import { IconButton } from '../common/parts.js'
 
 export function PageHeader({
   title,

@@ -1,6 +1,6 @@
 import { useState, type ReactElement } from 'react'
 import { BoxIcon, FileTextIcon, PlayIcon, SettingsIcon, SunMoonIcon } from 'lucide-react'
-import { Button } from '@/shared/ui/primitives/button'
+import { Button } from '../../src/primitives/button'
 import {
   Command,
   CommandDialog,
@@ -11,8 +11,8 @@ import {
   CommandList,
   CommandSeparator,
   CommandShortcut
-} from '@/shared/ui/primitives/command'
-import { ShortcutHint } from '@/shared/ui/primitives/kbd'
+} from '../../src/primitives/command'
+import { ShortcutHint } from '../../src/primitives/kbd'
 import { Guidance, Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Overlays', title: 'Command palette' }
@@ -93,8 +93,8 @@ export default function CommandSection(): ReactElement {
         </Specimen>
       </Specimens>
       <Guidance>
-        The app’s palette opens with Ctrl+K (the Shell owns that binding). Arrow keys move, Enter runs, Esc
-        closes and returns focus.
+        The app’s palette opens with Ctrl+K (the Shell owns that binding). Arrow keys move, Enter
+        runs, Esc closes and returns focus.
       </Guidance>
     </div>
   )

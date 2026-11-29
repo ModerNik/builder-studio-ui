@@ -1,0 +1,17 @@
+node_modules/
+dist/
+storybook-static/
+*.tsbuildinfo
+*.tgz
+.eslintcache
+coverage/
+*.log*
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
+.agents/
+CLAUDE.local.md

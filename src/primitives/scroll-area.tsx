@@ -1,6 +1,8 @@
+'use client'
+
 import * as React from 'react'
 import { ScrollArea as ScrollAreaPrimitive } from 'radix-ui'
-import { cn } from '@/shared/lib/utils'
+import { cn } from '../lib/utils.js'
 
 /** A scroll container with slim overlay scrollbars. Give it a height; the viewport takes keyboard focus. */
 function ScrollArea({
@@ -9,7 +11,11 @@ function ScrollArea({
   ...props
 }: React.ComponentProps<typeof ScrollAreaPrimitive.Root>): React.ReactElement {
   return (
-    <ScrollAreaPrimitive.Root data-slot="scroll-area" className={cn('relative', className)} {...props}>
+    <ScrollAreaPrimitive.Root
+      data-slot="scroll-area"
+      className={cn('relative', className)}
+      {...props}
+    >
       <ScrollAreaPrimitive.Viewport
         data-slot="scroll-area-viewport"
         className="focus-ring size-full rounded-[inherit] focus-visible:outline-offset-[-2px]"

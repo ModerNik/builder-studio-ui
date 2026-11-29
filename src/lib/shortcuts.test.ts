@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { dispatch, formatKeys, matches, registerShortcut, type KeyLike } from './shortcuts'
+import { dispatch, formatKeys, matches, registerShortcut, type KeyLike } from './shortcuts.js'
 
 const key = (k: string, mods: Partial<KeyLike> = {}): KeyLike => ({
   key: k,

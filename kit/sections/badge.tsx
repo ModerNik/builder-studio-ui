@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react'
 import { CheckIcon, CircleAlertIcon, InfoIcon, TriangleAlertIcon } from 'lucide-react'
-import { Badge } from '@/shared/ui/primitives/badge'
+import { Badge } from '../../src/primitives/badge'
 import { Guidance, LONG, Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Display', title: 'Badge' }
@@ -61,8 +61,8 @@ export default function BadgeSection(): ReactElement {
         </Specimen>
       </Specimens>
       <Guidance>
-        Badges label and count; they are not buttons. Use Chip for filters you can toggle and the status chip
-        (app composites) for job and agent state.
+        Badges label and count; they are not buttons. Use Chip for filters you can toggle and the
+        status chip (app composites) for job and agent state.
       </Guidance>
     </div>
   )

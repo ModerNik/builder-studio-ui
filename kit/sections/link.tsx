@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import { Link } from '@/shared/ui/primitives/link'
+import { Link } from '../../src/primitives/link'
 import { forceFocus, Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Actions', title: 'Link' }

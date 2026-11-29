@@ -1,11 +1,17 @@
 import { useState, type ReactElement } from 'react'
-import { Button } from '@/shared/ui/primitives/button'
-import { Field } from '@/shared/ui/primitives/field'
-import { Textarea } from '@/shared/ui/primitives/textarea'
-import { SplitView } from '@/shared/ui/layout/SplitView'
-import { Checklist, ChecklistRow, Stepper, Timeline, type Step } from '@/shared/ui/data/progress'
-import hero from '../../../../../../.github/assets/hero.svg?url'
+import { Button } from '../../src/primitives/button'
+import { Field } from '../../src/primitives/field'
+import { Textarea } from '../../src/primitives/textarea'
+import { SplitView } from '../../src/layout/SplitView'
+import { Checklist, ChecklistRow, Stepper, Timeline, type Step } from '../../src/data/progress'
 import { Cell, Grid, Narrow, Sub } from '../composites-demo'
+
+// a stand-in preview sheet
+const hero =
+  'data:image/svg+xml,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90"><rect width="160" height="90" fill="#777"/><path d="M20 70 60 30l30 25 20-15 30 30z" fill="#aaa"/></svg>'
+  )
 
 export const meta = { group: 'Data display', title: 'Timeline, stepper and checklist' }
 

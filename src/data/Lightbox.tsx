@@ -1,3 +1,5 @@
+'use client'
+
 // The lightbox: one image large on the scrim with scroll-wheel zoom and pan, natural dimensions,
 // previous and next, an optional inline note, and screen actions. A modal Dialog: Esc closes and
 // focus returns to the tile that opened it.
@@ -11,15 +13,10 @@ import {
 } from 'react'
 import { ChevronLeft, ChevronRight, ImageOff, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react'
 import { TransformComponent, TransformWrapper } from 'react-zoom-pan-pinch'
-import { Button } from '@/shared/ui/primitives/button'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle
-} from '@/shared/ui/primitives/dialog'
-import { Textarea } from '@/shared/ui/primitives/textarea'
-import { IconAction } from '@/shared/ui/common/Tip'
+import { Button } from '../primitives/button.js'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../primitives/dialog.js'
+import { Textarea } from '../primitives/textarea.js'
+import { IconAction } from '../common/Tip.js'
 
 export interface LightboxItem {
   /** Stable id (used to skip stale unmount note flushes if the item was deleted). */

@@ -171,7 +171,7 @@ components:
 
 # Design System: Builder Studio
 
-The source of truth for every value is `src/renderer/src/app/styles/main.css`; `src/renderer/src/app/styles/tokens.test.ts` pins the contrast pairs. The frontmatter lists the dark value of each key role and its `-light` twin; the prose names roles, not numbers.
+The source of truth for every value is `src/styles/tokens.css`; `src/styles/tokens.test.ts` pins the contrast pairs. The frontmatter lists the dark value of each key role and its `-light` twin; the prose names roles, not numbers.
 
 ## Overview
 
@@ -267,23 +267,13 @@ The scale uses Tailwind's `text-*` names; each step carries its own line height,
 
 A 4px spacing base (Tailwind's `p-1` is 4px; raw `--space-*` for plain CSS). Gaps inside a control are 4 to 8px, between related controls 8px, between groups 16px, between sections 24 to 32px.
 
-**Window growth.** Off: the root size is a fixed 16px at every window width (`--root-size-max` is set to `--root-size-min` in `main.css`). Type, density, spacing, shell and container tokens are rem, so text, controls and panels still follow the root together; hairlines, radii, breakpoints and the 44px title bar stay px. Raising `--root-size-max` (it was `1.25rem`) turns growth back on along `--root-size-fluid`: 16px at a 1440px-wide window, plus 1px per 240px. Users also scale the whole UI with Ctrl − / Ctrl + / Ctrl 0 (67–200%, saved as `appearance.scale`). Pixel values below are at a 16px root.
+**Window growth.** Off: the root size is a fixed 16px at every window width (`--root-size-max` is set to `--root-size-min` in `tokens.css`). Type, density, spacing, shell and container tokens are rem, so text, controls and panels still follow the root together; hairlines, radii, breakpoints and the 44px title bar stay px. Raising `--root-size-max` (it was `1.25rem`) turns growth back on along `--root-size-fluid`: 16px at a 1440px-wide window, plus 1px per 240px. Users also scale the whole UI with Ctrl − / Ctrl + / Ctrl 0 (67–200%, saved as `appearance.scale`). Pixel values below are at a 16px root.
 
 **Density.** Compact on fine pointers: `--density-control` 36px, `--density-control-sm` 30px, `--density-row` 36px, `--density-icon-button` 36px, `--density-gap` 8px, `--density-text` 16px. Under `(pointer: coarse)` the same tokens become 44 / 40 / 48 / 44px, gap 12px, text 16px. Components size from these tokens, never from literals.
 
 **Breakpoints** (px): xs 360, sm 640, md 768, lg 1024, xl 1280, 2xl 1536, 3xl 1920. Every screen works from 360px wide to 4K; panels adapt with container queries (the Workspace toolbar collapses at 1100px).
 
 **Widths:** `max-w-prose` 68ch, `max-w-dialog` 480px, `max-w-dialog-lg` 720px, `max-w-settings` 880px, `max-w-page` 1280px, `max-w-wide` 1536px.
-
-### The S3 Workbench shell
-
-The chosen shell (built in a later phase) is a workbench: a title bar, document tabs, a central canvas and dockable side and bottom panels.
-
-- **Title bar** (`--shell-titlebar` 44px): minimal studio chrome with `16px` edge padding — a framed app-mark home button, the active build switcher beside it (app pages include the Builder Studio wordmark in the home button beside the page crumb), an open centre drag area, and right-aligned search (`Ctrl K`, collapsing to an icon button below `50rem` or on tablet/phone), setup notices and global actions before a hairline at the caption edge. On Windows and Linux, `WindowControls` renders Minimize, Maximize / Restore and Close buttons inside the title bar in DOM (`surface-bg` with `fg` symbols, `surface-hover` / `surface-active` on hover/press, `danger-solid` with `danger-on-solid` on Close hover), so modals, scrims and tooltips always layer above them; macOS keeps native traffic lights on the leading edge.
-- **Document tabs** (`--shell-tabbar` 46px): stepped `surface-panel` bar with workflow-grouped soft pills (Core: Workspace, Review, Variants; Context: Location, Refs, Log; Export at the end — separated by hairlines), crisp icons and a patina active pill (`accent-subtle` / `accent-subtle-border` / `accent-text` icon). On tablet and phone tiers, tabs collapse to compact icon-only pills with tooltips, badges and `More` overflow when needed.
-- **Canvas:** the 3D view, preview, compare or page body. Docks never cover it on wide windows.
-- **Docks:** Editor (right, `--dock-editor` 300px), Assistant (right, `--dock-assistant` 400px), Review rail (right, `--dock-review` 360px, room for the question field and the pin rows), Activity (bottom, `--dock-activity` 220px). Resizable up to `--dock-max` (560px at default density), with panel-specific minimums. On narrow windows docks become sheets. Docks sit at `z-dock`. Opening, closing or resizing a dock, or crossing a width tier, never reloads the screen: its 3D view and state stay as they were. Docks have no tab strip and no header: the Panels toggles beside the screen tabs (right docks in left-to-right order — Editor, Review or Inspector, then Chat — followed by bottom docks such as Activity) and their shortcuts show and hide them. Where two right panels share one column (desktop tier), the one toggled last is in front and the other stays mounted behind it; toggling the front one closes it. On narrow windows the sheet shows the one panel its toggle asked for, under that panel's title, with Full height and Close.
-- **App pages** (Gallery, Settings, Documentation, Labs): the same title bar with no document-tabs row and no docks (`WorkbenchShell` with no screens and no panels; kit › Workbench, App page). The Assistant dock (Ctrl+J) lives inside a build and is configurable per build tab. **Setup** uses a title bar with the Setup crumb and no search over the wizard.
 
 ## Elevation & Depth
 
@@ -318,7 +308,7 @@ M1 Calm. Durations: `duration-fast` 120ms (hover, press, colour), `duration-base
 
 ## Components
 
-The kit lives in `src/renderer/src/shared/ui/` (plus the presentational `ui/` components of each slice) and is shown, every state in both themes, at the `/kit` route (development builds only). A component is designed here first, then added to the kit, then used in a screen; see "Working with the kit" below.
+The kit lives in `src/` of the `builder-studio-ui` package and is shown, every state in both themes, in its catalogue (`kit/sections/`). Builder Studio keeps its app-only components in its own repo. A component is designed here first, then added to the kit, then used in a screen; see "Working with the kit" below.
 
 ### Inventory
 
@@ -379,13 +369,6 @@ The kit lives in `src/renderer/src/shared/ui/` (plus the presentational `ui/` co
 - [x] MCP header status button and single-view quick-connect popover with copyable chat prompt and CLI snippets (Agent panel)
 - [x] Header context usage meter pill and floating Scroll-to-bottom transcript button (Agent panel)
 - [x] Performance HUD (`widgets/perf-hud`), development only: a 288px overlay card (`surface-overlay`, `shadow-md`, `z-tooltip`) pinned bottom-left, toggled with Ctrl+Shift+P. Grouped label/value rows in mono `text-xs` with tabular numbers; a value over its threshold turns `warning-text` or `danger-text`. Groups: Renderer (fps, worst frame, long tasks, React commits, JS heap, DOM nodes), Processes (CPU and RAM per Electron process type, from main), WebGL (per live viewer and the world map), Boot (main and renderer milestones). Production builds leave it out.
-
-### Workbench usability
-
-- **Editor tabs.** The Editor dock (it was the Inspector) uses the line tab treatment in four equal columns: Edit, Parts, Checks and Materials, with labels when all four fit and the matching icons below that width. Each icon keeps its accessible name and tooltip. The tab strip is the dock's only header. The Editor dock stops at 21rem, the Chat dock at 22rem, and a shared dock uses the larger minimum. Narrow workbenches use the existing panel sheet. A drag or keyboard resize updates the canvas live and saves the final width.
-- **Workbench actions.** Build tabs have one Chat toggle with a speech-bubble icon (where enabled for that tab), one Editor (or Review/Inspector) toggle where available, and an Activity toggle on Workspace (with a live running or failed dot); they are the only way docks open and close (no dock tab strip). Right-dock toggles (Editor/Review/Inspector and Chat) show icon + label pills on wide and desktop tiers and collapse to icon-only on tablet and phone; bottom-dock toggles (Activity) stay compact icon-only so Activity is never presented as a side panel. The Chat toggle carries the "needs you" count. App pages have no Chat toggle or dock. The right rail is removed. Global actions sit at the trailing end of the title bar beside the compact Search trigger (leaving the centre open for window dragging) before a hairline at the caption edge; Search collapses to an icon button below `50rem` or on tablet/phone. Window controls and the native window background follow the resolved app theme.
-- **Composer.** Two-zone composer: attachment and context chips sit cleanly above a roomy sunken textarea (`min-h-24`, growing up to `max-h-60`, softer resting `border-default` lifting to `border-focus` on focus), followed by a single borderless toolbar row holding Attach (paperclip), quick `/` commands trigger, ghost Permission mode `Select` (semantic icon per mode plus a `Shift+Tab` hint in the menu footer), the `ModelEffortPicker` trigger (model name and effort label, truncating the model first with full details in a tooltip), and Send or Stop on the trailing end. `ModelEffortPicker` opens a `Popover` with a clean list of models (checkmark + patina active highlight) and, when the model supports reasoning effort, a stepped `Slider` with clickable stop labels (`Low` through `Max`). Narrow sheets keep icon-only Send/Stop when space is tight.
-- **Stable controls.** The theme switch uses three equal segments with enough inline padding for System. Clip height reserves the readout width for its full range. Parts preparation uses the one generation progress overlay (see Parts), which stays present between calculation and meshing. Settings and other forms wrap explanatory copy and keep diagnostic details in their existing disclosure pattern.
 
 ### Component specifications
 
@@ -465,82 +448,29 @@ Short specs for the kit and screen parts. Sizes are the density tokens unless st
   - Generation uses a compact neutral viewer overlay in the existing toolbar status position: a plain stage label and the shared Progress bar. Percentages describe the current measurable stage, not an estimated overall duration. Reading, saving and waiting are indeterminate. It remains visible until the replacement mesh is ready.
   - Progress has an accessible name and polite stage announcements; reduced motion follows the shared Progress component. Changes do not block camera or selection controls.
 
-### Screen layouts
-
-- **Core screens:**
-  - **Workspace, viewer-first.** The viewer takes the room. The Editor dock holds Edit, Parts, Checks and Materials, and Compare is a 2×2 grid. There is no job line under the viewer: the Activity toggle beside the screen tabs shows a live running or failed dot and opens the Activity dock. The clip height control is vertical beside the viewer. The Checks tab provides a Linter toggle, a Highlight in 3D toggle (off by default) for 3D check markers, and an individual toggle for every lint rule.
-  - **Agent panel, docked conversation.** A 400px dock with the permission card above the composer. The count of asks waiting on the user shows on the Chat toggle badge. One header row holds the thread switcher (with live status dot), clickable context usage ring pill (opening `ContextDialog` with a quick Compact action), MCP quick-connect button, Brief and New thread; there is no second toolbar row. Brief (an `IconAction`) opens the Brief dialog, which writes DESIGN.md §1 and starts a new thread with it. On phones Brief and New thread fold into a More menu (MCP stays an icon, its popover needs its own anchor). An empty thread offers **Write a brief** plus clickable quick-start prompt chips as its `EmptyState` actions. Scrolling up more than 80px in the transcript reveals a floating `surface-overlay` **Latest messages** scroll-to-bottom pill above the composer. Approving a plan (Implement plan) switches the thread to Auto. While the live threads or a stored session load, the transcript shows `LoadingState layout="transcript"`.
-  - **Review, canvas and review rail.** The sheet canvas is on the left and the review rail on the right. The question field (two lines) is first in the rail and is never truncated at 1280.
-- **Home and first run:**
-  - **Gallery, shelf of builds.** Image cards in a grid by default, with a list view for many builds. Status filter chips include "Waiting for review".
-  - **Setup wizard, guided rail.** The six steps are listed on the left, with one step at a time on the right. Import stays inside the Workspace step. Footer buttons follow the density rule: 36px, or 44px on touch.
-    - Welcome → Workspace → Build tools → Minecraft → AI assistant → Ready. Workspace and export folders default to app data; a collapsed folder section offers overrides. AI alone is optional. Existing Field, Input, Collapsible, Checklist (unnumbered ChecklistRow), Progress and Alert components cover all states.
-    - Build tools prepare automatically and state whether Engine/Git are included or downloaded. Progress supports cancellation and retry; navigation waits until preparation finishes. Minecraft checks textures before continuing. Ready reports actual checks and permits opening the app only after the required tools, textures, folders and local history are usable.
-  - **Import builds, as a dialog.** A 720px Dialog (a Sheet on phone), opened from Setup, Settings and the Gallery. Each state has one main button. Opening starts clean without unsolicited errors; preview runs once the user selects, edits or confirms valid folders. Recover interrupted import is in a More menu.
-  - **Crashed.** The same page, with Copy on the error text. Restart to update becomes the main button when an update is ready.
-  - **Setup notices.** A title-bar chip lists everything that is missing, and the toast and a Gallery banner point to it. On phones the toast is one line (icon, title, the fix button, Dismiss) so it covers little of the screen. The banner goes away once nothing is missing. Settings › Advanced › Diagnostics lists every requirement.
-- **Settings and documentation:**
-  - **Settings, sections in a rail.** From 768px up, a side rail shows one section per page. On phone, a section list opens each section full screen with Back. Rows are SettingsRow, which stacks by container query, so there are no fixed label columns or pixel font sizes. A repair link opens its section and focuses that row's control, and only the pane scrolls. Import builds opens the import dialog.
-  - **Documentation.** SideNavLayout, where the page list becomes a menu on phone, with 16px prose and an "On this page" outline at 1280px and wider. An anchor jump scrolls only the docs pane, never the window.
-- **Build planning:**
-  - **Build location.** Full interactive 3D world map (`WorldMapViewport`) with a compact floating top bar (world selector, `3D | Iso | 2D`, Spawn / Player / Jump, Sun lighting) and a collapsible slim right inspector rail (268px; Sheet on phone). Choosing a world loads the 3D map immediately. Auto-adapts to the build's stage: **Scout Terrain** (approximate area box + margin) when no `.litematic` draft exists yet, and **Place Build** (live 3D `.litematic` on the terrain with X/Y/Z handles, Snap to ground and 90° rotation) once a draft exists, with a subtle mode switch only when a draft exists. Saving writes `data/terrain.npz` + `data/site.json` and updates `ORIGIN` in `build.py`. Nothing ever writes to a world.
-  - **Variants.** Lanes side by side, each a narrow Agent panel: the same transcript, permission card and composer under a lane header. Lanes keep a readable width; with more than fit, the board scrolls sideways and a lane switcher (letters with status) jumps between them.
-  - **Labs.** The three tabs stay. Palette shows each tool as a card, ramp first, with results as palette strips on viewer grey. Style swatches are a card on the Palette tab.
-  - **References, visual-first board.** Clean header with count badge and compact Add link, Add note, and Add images actions; type filter segments (All, Images, Links, Notes) and live search. Image cards hide empty note inputs at rest and reveal quick actions (Attach to chat, Add note, Delete) on hover/focus/touch; attached refs sync live with the Chat composer's references chip. Clicking an image opens the zoomable Lightbox with natural dimensions, Copy image, Attach to chat, and inline note editing. Paste a screenshot anywhere or drop images and links.
-- **Results:**
-  - **Design log, structured build journal.** Parses `DESIGN.md` and saved `review/round_N.json` files into a readable journal: a single non-sticky Status summary at the top (hidden when empty, never duplicated in the body), clean Brief and Decisions cards (stripping engine boilerplate and empty template placeholders), and newest-first collapsible Review and Export cards with picks, approved-part chips, structured pin rows, and clickable zoomable render sheets (no empty sheet placeholders). A slim `PageOutline` sits on the right from 1280px (a Sheet when narrow), with live search and sort order toggle. Raw Markdown editing strips `## Status` from the textarea and splices the original block back on save so users never hit a Status refusal, while keeping external disk-change conflict recovery.
-  - **Export, focused card.** Placed at the end of the build tabs (`Ctrl+7`). A centred card lets the user pick a version-aware export format (`.litematic`, `.schem`, `.nbt`, `.schematic`) alongside the build's `Target: Minecraft <version>` badge and override the destination folder for the session, then run the full 6-stage pipeline automatically from one primary **Export build** button (setup check, advisory non-blocking lint, full build, verify, save to folder, automatic `DESIGN.md` update & local Git commit) with expandable stage rows and a completion banner offering **Show in folder** and **Open Design log**. A slim companion **Showcase images** card sits below with the **Render images…** trigger for Render Studio.
-
-- **Minecraft versions, project-scoped target.** Settings keeps one default target, game-file path rows for the default target and any explicitly added versions, and an **Add version** button that opens a dialog to configure overrides for another version (with **Remove** on non-default overrides) rather than listing empty inputs for every installed or supported version. Setup preselects the detected installed version and lets the user choose a different version or browse to a client jar; a manual path never silently changes the target. New build and Import as new show the target selector before creating files, prefilled from the default. A build's target is named and changed in its workspace's More → Upgrade target; upgrading names the destination version and confirms before changing generated artifacts. The selected artifact carries its own source version, so viewing old artifacts uses that version's texture resources. When source version is unknown, the UI labels it as unknown instead of implying the project target is its source.
-
 ### Working with the kit
 
-Every screen is built from this design system and the UI kit, and everyone who works on the repo keeps both up to date.
+Every screen of every product on this design system is built from these tokens and components, and everyone who works on them keeps this file and the kit up to date.
 
-- **Design system:** this file holds the rules, tokens and component list. The tokens themselves live in `src/renderer/src/app/styles/main.css`, in both themes.
-- **UI kit:** the domain-free components in `src/renderer/src/shared/ui/` (`primitives/` and the family folders `feedback/`, `layout/`, `data/`, `code/`, `status/`, `common/`) and the presentational components in a slice's `ui/` folder. The `/kit` route (**Settings → Advanced → UI kit**) shows every component in every state, both themes and both densities. It exists only in development (`npm run dev`): production builds leave out the route, the settings row and the catalogue code. Each entry is one file in `src/renderer/src/pages/kit/sections/` that exports `meta = { group, title }` and a default component; the catalogue picks new files up by itself.
+- **Design system:** this file holds the rules, tokens and component list. The tokens live in `src/styles/tokens.css`, in both themes.
+- **UI kit:** the domain-free components in `src/`: `primitives/` and the family folders `feedback/`, `layout/`, `data/`, `code/`, `status/`, `common/`, plus the helpers in `lib/`. Products import them by path (`builder-studio-ui/primitives/button`) and the styles once (`builder-studio-ui/styles.css`). Each catalogue entry is one file in `kit/sections/` that exports `meta = { group, title }` and a default component.
 
-When a screen needs a component, variant or state the kit does not have, work in this order:
+When a product needs a component, variant or state the kit does not have, work in this order:
 
-1. **Design it** against this file: tokens only, density sizes, both themes, every state (default, hover, active, focus-visible, disabled, loading, invalid, selected, open and closed), coarse-pointer size, motion tokens with reduced motion, semantics and keyboard use. Add it to the inventory above. A new token goes into `main.css` for both themes and must pass `tokens.test.ts`.
-2. **Add it to the kit:** the component under `src/renderer/src/shared/ui/` (or the `ui/` folder of the slice that owns it), with no Electron or IPC imports, and a section in `pages/kit/sections/` that shows every state.
-3. **Implement it** in the screen. Screens in `pages/` compose kit components and do not style one-offs.
+1. **Design it** against this file: tokens only, density sizes, both themes, every state (default, hover, active, focus-visible, disabled, loading, invalid, selected, open and closed), coarse-pointer size, motion tokens with reduced motion, semantics and keyboard use. Add it to the inventory above. A new token goes into `tokens.css` for both themes and must pass `tokens.test.ts`.
+2. **Add it to the kit:** the component under `src/` with no app, IPC or framework-specific imports and `'use client'` on its first line, and a catalogue entry that shows every state. Release a new version.
+3. **Use it** in the product. Screens compose kit components and do not style one-offs. A part that only one product needs stays in that product.
 
-Changing an existing component or token follows the same order, and this file, the component and its kit section change together in one commit. UI work without its kit section and its entry here is not finished.
+Changing an existing component or token follows the same order, and this file, the component and its catalogue entry change together in one pull request.
 
-ESLint checks part of this: above `shared/` it warns on native `<select>`, `title=` on buttons and hex colors, and it warns on pixel font sizes everywhere.
-
-### Renderer layout
-
-`src/renderer/src/` follows Feature-Sliced Design. A layer imports only from the layers below it, and ESLint enforces that (`no-restricted-imports` in `eslint.config.mjs`).
-
-| Layer       | Holds                                                                                                                                                                 |
-| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `app/`      | The root layout (`ui/Shell`), setup gate, crash screen and global styles (`styles/main.css`). `main.tsx` holds the route table.                                       |
-| `pages/`    | One slice per route: `gallery`, `workspace`, `review`, `design-log`, `ship`, `site`, `refs`, `variants`, `labs`, `docs`, `settings`, `setup`, and the dev-only `kit`. |
-| `widgets/`  | Large self-contained blocks: `workbench-shell`, `version-compare`, and `block-editor` (the Editor's hook, tool rail, tool HUD and Edit tab, which runs the tools).    |
-| `features/` | User actions that span pages: `agent-chat`, `import-schematic`, `import-projects`, and the `block-tools` group with one slice per Editor tool (below).                |
-| `entities/` | Domain objects: `block`, `block-edit`, `build`, `job`, `settings`, `availability`, `parts`, `ref`, `review`, `site`, `update`, `viewer`.                              |
-| `shared/`   | `ui/` (the kit), `api/` (the IPC client) and `lib/` (domain-free helpers).                                                                                            |
-
-Inside a slice, `ui/` holds components and their CSS and `model/` holds stores, hooks and pure logic with their tests. Imports inside a slice are relative; imports between slices use the `@/` alias.
-
-The Editor's tools follow the same layers:
-
-- `entities/block-edit` holds what every tool shares: the tool ids, reading a cell against the build, changes, the size limits, cell geometry, the hand-edit layer with its history and store, and the option rows each tool's settings are made of (`ui/OptionRows`).
-- `features/block-tools/<tool>` is one slice per tool (`brush`, `paint`, `fill`, `shape`, `terrain`, `transform`, `ruler`): its pure logic, options type and tests in `model/`, and its settings panel in `ui/`. A tool slice imports only from `entities` and `shared`, never another tool.
-- `widgets/block-editor` puts them together: the tool registry (`model/tools`), all tools' options and the HUD summary (`model/options`), the stroke dispatch (`model/draw`), the `useBlockEditor` hook, and the rail, HUD, Edit tab and the switch that shows the active tool's panel.
-
-A new tool gets its own slice under `features/block-tools/`, then an entry in the widget's registry, options, and `ToolOptions` switch.
-
-A `ui/` file renders from props and model hooks. It may not import the IPC client (`@/shared/api/*`), `@tanstack/react-query` or a `zustand` store factory; type imports and `zustand/react/shallow` are fine. ESLint fails on it (`@typescript-eslint/no-restricted-imports`). IPC calls, queries, mutations, stores and `localStorage` access live in the slice's `model/` as `use<Thing>` hooks or plain functions.
+ESLint warns on pixel font sizes everywhere.
 
 ## Do's and Don'ts
 
 ### Do:
 
 - **Do** use role tokens (`bg-surface-raised`, `text-fg-muted`, `bg-success-subtle`, `text-diff-added`) or the kit names (`bg-card`, `text-muted-foreground`) for every colour.
-- **Do** read a token at runtime with `cssColor('--token')` from `src/renderer/src/shared/lib/theme.ts` when a JS colour is required (three.js, canvas), and read it again when `useResolvedTheme()` changes.
+- **Do** read a token at runtime with `cssColor('--token')` from `builder-studio-ui/lib/theme` when a JS colour is required (three.js, canvas), and read it again when `useResolvedTheme()` changes.
 - **Do** size controls and rows from `--density-*` so touch gets 44px targets for free.
 - **Do** run `npm test` after changing a colour: `tokens.test.ts` fails on any contrast miss in either theme.
 - **Do** keep the viewer, previews and swatches on `surface-viewer`.

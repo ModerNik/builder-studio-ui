@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react'
-import { DiffView } from '@/shared/ui/code/DiffView'
-import { Prose } from '@/shared/ui/code/Prose'
+import { DiffView } from '../../src/code/DiffView'
+import { Prose } from '../../src/code/Prose'
 import { Cell, Grid, Sub } from '../composites-demo'
 
 export const meta = { group: 'Code', title: 'Diff view and prose' }

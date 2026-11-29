@@ -1,6 +1,8 @@
+'use client'
+
 import type { ReactElement, ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { cn } from '@/shared/lib/utils'
+import { cn } from '../lib/utils.js'
 
 /**
  * What is (or will be) here, why it is empty and the next useful action.

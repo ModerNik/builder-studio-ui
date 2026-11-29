@@ -1,9 +1,9 @@
 import { useState, type ReactElement } from 'react'
 import { Boxes, FolderSearch, Plus, SearchX, ServerCrash } from 'lucide-react'
-import { Button } from '@/shared/ui/primitives/button'
-import { EmptyState } from '@/shared/ui/feedback/EmptyState'
-import { ErrorState } from '@/shared/ui/feedback/ErrorState'
-import { LoadingState } from '@/shared/ui/feedback/LoadingState'
+import { Button } from '../../src/primitives/button'
+import { EmptyState } from '../../src/feedback/EmptyState'
+import { ErrorState } from '../../src/feedback/ErrorState'
+import { LoadingState } from '../../src/feedback/LoadingState'
 import { Cell, Grid, Narrow, Sub } from '../composites-demo'
 
 export const meta = { group: 'Feedback', title: 'Empty, error and loading states' }

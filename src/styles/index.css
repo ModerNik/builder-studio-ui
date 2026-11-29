@@ -1,0 +1,9 @@
+/* builder-studio-ui styles. Import after Tailwind:
+     @import 'tailwindcss';
+     @import 'builder-studio-ui/styles.css';
+   Dark is the .dark class on <html>; light is the default without it. */
+@import './tokens.css';
+@import './composites.css';
+
+/* the built components, so Tailwind generates the classes they use (paths are relative to this file) */
+@source '../../dist';

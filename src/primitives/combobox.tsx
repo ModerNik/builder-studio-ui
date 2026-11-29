@@ -1,6 +1,8 @@
+'use client'
+
 import * as React from 'react'
 import { CheckIcon, ChevronsUpDownIcon } from 'lucide-react'
-import { cn } from '@/shared/lib/utils'
+import { cn } from '../lib/utils.js'
 import {
   Command,
   CommandEmpty,
@@ -9,10 +11,10 @@ import {
   CommandItem,
   CommandList,
   CommandLoading
-} from '@/shared/ui/primitives/command'
-import { useFieldControl } from '@/shared/ui/primitives/field'
-import { inputSurface } from '@/shared/ui/primitives/input'
-import { Popover, PopoverContent, PopoverTrigger } from '@/shared/ui/primitives/popover'
+} from './command.js'
+import { useFieldControl } from './field.js'
+import { inputSurface } from './input.js'
+import { Popover, PopoverContent, PopoverTrigger } from './popover.js'
 
 type ComboboxOption = {
   value: string

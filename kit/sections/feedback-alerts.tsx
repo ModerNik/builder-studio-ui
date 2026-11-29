@@ -1,7 +1,7 @@
 import { useState, type ReactElement } from 'react'
-import { Button } from '@/shared/ui/primitives/button'
-import { Alert, InlineNotice } from '@/shared/ui/feedback/Alert'
-import { ConfirmDestructive } from '@/shared/ui/feedback/ConfirmDestructive'
+import { Button } from '../../src/primitives/button'
+import { Alert, InlineNotice } from '../../src/feedback/Alert'
+import { ConfirmDestructive } from '../../src/feedback/ConfirmDestructive'
 import { Cell, Grid, Narrow, Sub } from '../composites-demo'
 
 export const meta = { group: 'Feedback', title: 'Alerts, notices and confirms' }

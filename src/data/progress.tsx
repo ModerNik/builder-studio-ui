@@ -1,6 +1,8 @@
+'use client'
+
 // Sequences: the design log's review timeline, the setup stepper and the export checklist.
 import type { ReactElement, ReactNode } from 'react'
-import { Tip } from '@/shared/ui/common/Tip'
+import { Tip } from '../common/Tip.js'
 import {
   Check,
   Circle,
@@ -11,7 +13,7 @@ import {
   X,
   type LucideIcon
 } from 'lucide-react'
-import { cn } from '@/shared/lib/utils'
+import { cn } from '../lib/utils.js'
 
 export type Round = {
   n: number

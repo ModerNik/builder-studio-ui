@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react'
 import { BotIcon } from 'lucide-react'
-import { Avatar, AvatarFallback, AvatarImage } from '@/shared/ui/primitives/avatar'
+import { Avatar, AvatarFallback, AvatarImage } from '../../src/primitives/avatar'
 import { Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Display', title: 'Avatar' }

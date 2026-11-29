@@ -1,7 +1,9 @@
+'use client'
+
 import * as React from 'react'
-import { cn } from '@/shared/lib/utils'
-import { useFieldControl } from '@/shared/ui/primitives/field'
-import { inputSurface } from '@/shared/ui/primitives/input'
+import { cn } from '../lib/utils.js'
+import { useFieldControl } from './field.js'
+import { inputSurface } from './input.js'
 
 const variants = {
   default: 'field-sizing-content max-h-60 min-h-16 px-2 py-1.5 leading-5',

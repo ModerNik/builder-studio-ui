@@ -1,8 +1,10 @@
+'use client'
+
 import * as React from 'react'
 import { CheckIcon, MinusIcon } from 'lucide-react'
 import { Checkbox as CheckboxPrimitive } from 'radix-ui'
-import { cn } from '@/shared/lib/utils'
-import { useFieldControl } from '@/shared/ui/primitives/field'
+import { cn } from '../lib/utils.js'
+import { useFieldControl } from './field.js'
 
 /** checked="indeterminate" shows a dash (a partly selected group). The hit area grows past the 16px box. */
 function Checkbox({

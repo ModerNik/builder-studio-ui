@@ -1,9 +1,11 @@
+'use client'
+
 // Small read-outs of exact things: key/value lists, stats, colour swatches, coordinates, file paths.
 import type { ReactElement, ReactNode } from 'react'
 import { FolderOpen } from 'lucide-react'
-import { cn } from '@/shared/lib/utils'
-import { CopyButton } from '@/shared/ui/common/CopyButton'
-import { IconAction } from '@/shared/ui/common/Tip'
+import { cn } from '../lib/utils.js'
+import { CopyButton } from '../common/CopyButton.js'
+import { IconAction } from '../common/Tip.js'
 
 export type KeyValue = { label: string; value: ReactNode; mono?: boolean; copy?: string }
 

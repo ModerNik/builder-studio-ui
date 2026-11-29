@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react'
-import { Field, Fieldset } from '@/shared/ui/primitives/field'
-import { RadioCard, RadioGroup, RadioGroupItem } from '@/shared/ui/primitives/radio-group'
-import { Badge } from '@/shared/ui/primitives/badge'
-import { Button } from '@/shared/ui/primitives/button'
+import { Field, Fieldset } from '../../src/primitives/field'
+import { RadioCard, RadioGroup, RadioGroupItem } from '../../src/primitives/radio-group'
+import { Badge } from '../../src/primitives/badge'
+import { Button } from '../../src/primitives/button'
 import { forceFocus, RTL_TEXT, Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Forms', title: 'Radio group' }

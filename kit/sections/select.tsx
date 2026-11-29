@@ -9,7 +9,7 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue
-} from '@/shared/ui/primitives/select'
+} from '../../src/primitives/select'
 import { forceFocus, Guidance, LONG, RTL_TEXT, Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Forms', title: 'Select' }

@@ -1,9 +1,11 @@
+'use client'
+
 import * as React from 'react'
 import { XIcon } from 'lucide-react'
 import { Dialog as DialogPrimitive } from 'radix-ui'
-import { cn } from '@/shared/lib/utils'
-import { useModalFocus } from '@/shared/lib/focus'
-import { Button } from '@/shared/ui/primitives/button'
+import { cn } from '../lib/utils.js'
+import { useModalFocus } from '../lib/focus.js'
+import { Button } from './button.js'
 
 function Dialog(props: React.ComponentProps<typeof DialogPrimitive.Root>): React.ReactElement {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />

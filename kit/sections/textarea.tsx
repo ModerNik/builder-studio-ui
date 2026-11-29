@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import { Textarea } from '@/shared/ui/primitives/textarea'
+import { Textarea } from '../../src/primitives/textarea'
 import { forceFocus, LONG, RTL_TEXT, Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Forms', title: 'Textarea' }

@@ -1,8 +1,10 @@
+'use client'
+
 import * as React from 'react'
 import { Dialog as DialogPrimitive } from 'radix-ui'
-import { cn } from '@/shared/lib/utils'
-import { useModalFocus } from '@/shared/lib/focus'
-import { DialogOverlay } from '@/shared/ui/primitives/dialog'
+import { cn } from '../lib/utils.js'
+import { useModalFocus } from '../lib/focus.js'
+import { DialogOverlay } from './dialog.js'
 
 // shortcut: the handle is visual only (no swipe-to-close); add drag handling if touch use needs it.
 

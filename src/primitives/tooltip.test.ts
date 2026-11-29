@@ -2,11 +2,11 @@ import * as React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { DropdownMenu } from 'radix-ui'
 import { describe, expect, it } from 'vitest'
-import { Tip } from '@/shared/ui/common/Tip'
-import { Tabs, TabsList, TabsTrigger } from './tabs'
-import { Toggle } from './toggle'
-import { SegmentedControl, SegmentedControlItem } from './toggle-group'
-import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip'
+import { Tip } from '../common/Tip.js'
+import { Tabs, TabsList, TabsTrigger } from './tabs.js'
+import { Toggle } from './toggle.js'
+import { SegmentedControl, SegmentedControlItem } from './toggle-group.js'
+import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip.js'
 
 const withTip = (label: string, child: React.ReactElement): React.ReactElement =>
   React.createElement(

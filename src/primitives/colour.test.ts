@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { normaliseHex } from './colour'
+import { normaliseHex } from './colour.js'
 
 describe('normaliseHex', () => {
   it('accepts #rgb and #rrggbb with or without the hash, in any case', () => {

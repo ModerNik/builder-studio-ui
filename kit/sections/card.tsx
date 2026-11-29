@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react'
 import { MoreHorizontalIcon } from 'lucide-react'
-import { Badge } from '@/shared/ui/primitives/badge'
-import { Button } from '@/shared/ui/primitives/button'
+import { Badge } from '../../src/primitives/badge'
+import { Button } from '../../src/primitives/button'
 import {
   Card,
   CardAction,
@@ -10,8 +10,8 @@ import {
   CardFooter,
   CardHeader,
   CardTitle
-} from '@/shared/ui/primitives/card'
-import { IconButton } from '@/shared/ui/primitives/icon-button'
+} from '../../src/primitives/card'
+import { IconButton } from '../../src/primitives/icon-button'
 import { Guidance, LONG, Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Display', title: 'Card' }

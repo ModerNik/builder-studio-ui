@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react'
-import { Field } from '@/shared/ui/primitives/field'
-import { Switch } from '@/shared/ui/primitives/switch'
+import { Field } from '../../src/primitives/field'
+import { Switch } from '../../src/primitives/switch'
 import { forceFocus, RTL_TEXT, Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Forms', title: 'Switch' }
@@ -34,10 +34,18 @@ export default function SwitchSection(): ReactElement {
         </Specimen>
       </Specimens>
       <div className="flex max-w-md flex-col gap-3">
-        <Field label="Run checks after every draft" hint="Adds about ten seconds per draft" orientation="horizontal">
+        <Field
+          label="Run checks after every draft"
+          hint="Adds about ten seconds per draft"
+          orientation="horizontal"
+        >
           <Switch defaultChecked />
         </Field>
-        <Field label="Send usage data" orientation="horizontal" hint="Off by default; nothing leaves your PC">
+        <Field
+          label="Send usage data"
+          orientation="horizontal"
+          hint="Off by default; nothing leaves your PC"
+        >
           <Switch />
         </Field>
         <div dir="rtl">

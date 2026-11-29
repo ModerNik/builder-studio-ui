@@ -1,7 +1,9 @@
+'use client'
+
 import * as React from 'react'
 import { CircleAlertIcon } from 'lucide-react'
-import { cn } from '@/shared/lib/utils'
-import { Label } from '@/shared/ui/primitives/label'
+import { cn } from '../lib/utils.js'
+import { Label } from './label.js'
 
 type FieldState = { id: string; describedBy?: string; invalid: boolean; required: boolean }
 const FieldContext = React.createContext<FieldState | null>(null)
@@ -180,7 +182,10 @@ function FormSection({
     <section
       data-slot="form-section"
       aria-labelledby={id}
-      className={cn('flex flex-col gap-4 border-t border-border-subtle pt-6 first:border-0 first:pt-0', className)}
+      className={cn(
+        'flex flex-col gap-4 border-t border-border-subtle pt-6 first:border-0 first:pt-0',
+        className
+      )}
       {...props}
     >
       <header className="flex flex-col gap-1">

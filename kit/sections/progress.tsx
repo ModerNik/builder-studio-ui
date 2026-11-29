@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactElement } from 'react'
-import { Progress } from '@/shared/ui/primitives/progress'
+import { Progress } from '../../src/primitives/progress'
 import { Guidance, LONG, Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Display', title: 'Progress' }
@@ -36,8 +36,8 @@ export default function ProgressSection(): ReactElement {
         </Specimen>
       </Specimens>
       <Guidance>
-        Determinate when the total is known. Indeterminate sweeps; under reduced motion it parks as a still bar
-        and the text “Working…” carries the state.
+        Determinate when the total is known. Indeterminate sweeps; under reduced motion it parks as
+        a still bar and the text “Working…” carries the state.
       </Guidance>
     </div>
   )

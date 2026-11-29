@@ -1,9 +1,11 @@
+'use client'
+
 import { useEffect, useRef, type ReactElement } from 'react'
 import { EditorState } from '@codemirror/state'
 import { EditorView, lineNumbers } from '@codemirror/view'
 import { unifiedMergeView } from '@codemirror/merge'
-import { cn } from '@/shared/lib/utils'
-import { useResolvedTheme } from '@/shared/lib/theme'
+import { cn } from '../lib/utils.js'
+import { useResolvedTheme } from '../lib/theme.js'
 
 // the merge view's classes painted with the diff tokens; the editor itself sits on the sunken surface
 const skin = (dark: boolean): ReturnType<typeof EditorView.theme> =>

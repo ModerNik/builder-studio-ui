@@ -1,6 +1,6 @@
 // Layout helpers for kit sections: a labelled specimen and a wrapping row of them.
 import type { ReactElement, ReactNode } from 'react'
-import { cn } from '@/shared/lib/utils'
+import { cn } from '../src/lib/utils'
 
 /** One example with a small caption naming its state ("hover", "disabled", "RTL"). */
 export function Specimen({

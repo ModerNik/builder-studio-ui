@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { clampNumber, pageWindow, parseNumber } from './math'
+import { clampNumber, pageWindow, parseNumber } from './math.js'
 
 describe('clampNumber', () => {
   it('clamps to min and max', () => {

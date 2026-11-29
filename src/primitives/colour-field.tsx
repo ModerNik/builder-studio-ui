@@ -1,7 +1,9 @@
+'use client'
+
 import * as React from 'react'
-import { cn } from '@/shared/lib/utils'
-import { Input } from '@/shared/ui/primitives/input'
-import { normaliseHex } from './colour'
+import { cn } from '../lib/utils.js'
+import { Input } from './input.js'
+import { normaliseHex } from './colour.js'
 
 /**
  * A colour as a swatch button plus a hex Input (Labs › Nearest). The swatch is the native colour input,

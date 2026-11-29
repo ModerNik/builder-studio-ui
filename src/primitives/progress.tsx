@@ -1,6 +1,8 @@
+'use client'
+
 import * as React from 'react'
 import { Progress as ProgressPrimitive } from 'radix-ui'
-import { cn } from '@/shared/lib/utils'
+import { cn } from '../lib/utils.js'
 
 type ProgressProps = Omit<React.ComponentProps<typeof ProgressPrimitive.Root>, 'value'> & {
   /** 0..max, or null for work of unknown length (a sweeping bar). */
@@ -27,7 +29,10 @@ function Progress({
   const id = React.useId()
   const pct = value == null ? null : Math.round((Math.min(max, Math.max(0, value)) / max) * 100)
   return (
-    <div data-slot="progress-group" className={cn('flex w-full min-w-0 flex-col gap-1.5', className)}>
+    <div
+      data-slot="progress-group"
+      className={cn('flex w-full min-w-0 flex-col gap-1.5', className)}
+    >
       {(label || showValue) && (
         <div className="flex items-baseline justify-between gap-3 text-sm">
           {label && (
@@ -60,7 +65,9 @@ function Progress({
               : 'w-full -translate-x-(--progress-rest) transition-[translate] duration-slow ease-standard rtl:translate-x-(--progress-rest)'
           )}
           style={
-            pct == null ? undefined : ({ '--progress-rest': `${100 - pct}%` } as React.CSSProperties)
+            pct == null
+              ? undefined
+              : ({ '--progress-rest': `${100 - pct}%` } as React.CSSProperties)
           }
         />
       </ProgressPrimitive.Root>

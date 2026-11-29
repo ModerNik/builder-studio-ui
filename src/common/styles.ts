@@ -1,5 +1,5 @@
 // Class strings the shell, layout and viewer kits share: the focus ring, chrome buttons and chrome menus.
-import { cn } from '@/shared/lib/utils'
+import { cn } from '../lib/utils.js'
 
 export const focusRing =
   'outline-none focus-visible:outline-(length:--focus-width) focus-visible:outline-offset-(length:--focus-offset) focus-visible:outline-ring focus-visible:outline-solid'

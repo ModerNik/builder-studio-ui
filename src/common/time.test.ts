@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatElapsed, formatFullDateTime, formatRelativeTime } from './time'
+import { formatElapsed, formatFullDateTime, formatRelativeTime } from './time.js'
 
 describe('time formatting', () => {
   const base = Date.UTC(2026, 10, 27, 14, 30, 0)

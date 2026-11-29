@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import { Kbd, Shortcut, ShortcutHint } from '@/shared/ui/primitives/kbd'
+import { Kbd, Shortcut, ShortcutHint } from '../../src/primitives/kbd'
 import { Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Display', title: 'Kbd and shortcut' }

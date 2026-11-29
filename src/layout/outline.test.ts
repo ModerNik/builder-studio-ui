@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { headingAt } from './outline'
+import { headingAt } from './outline.js'
 
 describe('headingAt', () => {
   const ids = ['a', 'b', 'c']

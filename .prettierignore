@@ -1,0 +1,4 @@
+dist
+storybook-static
+tsconfig.json
+tsconfig.*.json

@@ -1,6 +1,6 @@
 import { useState, type ReactElement } from 'react'
 import { DownloadIcon, PlayIcon, Trash2Icon } from 'lucide-react'
-import { Button } from '@/shared/ui/primitives/button'
+import { Button } from '../../src/primitives/button'
 import { forceFocus, Guidance, LONG, RTL_TEXT, Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Actions', title: 'Button' }
@@ -142,9 +142,9 @@ export default function ButtonSection(): ReactElement {
         </Specimen>
       </Specimens>
       <Guidance>
-        One primary button per view (the Verdigris Budget Rule). Press is colour-only; only primary scales to
-        0.97. Loading keeps the button focusable and its width, sets aria-busy and ignores clicks. Name the
-        action: “Generate draft”, not “OK”.
+        One primary button per view (the Verdigris Budget Rule). Press is colour-only; only primary
+        scales to 0.97. Loading keeps the button focusable and its width, sets aria-busy and ignores
+        clicks. Name the action: “Generate draft”, not “OK”.
       </Guidance>
     </div>
   )

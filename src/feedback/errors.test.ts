@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { errorDetails, errorMessage } from './errors'
+import { errorDetails, errorMessage } from './errors.js'
 
 describe('errorMessage', () => {
   it('drops the IPC wrapper so the user sees the cause', () => {

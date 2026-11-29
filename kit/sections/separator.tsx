@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import { Separator } from '@/shared/ui/primitives/separator'
+import { Separator } from '../../src/primitives/separator'
 import { Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Display', title: 'Separator' }

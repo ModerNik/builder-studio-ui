@@ -1,7 +1,9 @@
+'use client'
+
 import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { Slot } from 'radix-ui'
-import { cn } from '@/shared/lib/utils'
+import { cn } from '../lib/utils.js'
 
 // Small static labels and counts. Status tones are for true status only, always with a word or icon.
 const badgeVariants = cva(

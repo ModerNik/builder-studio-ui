@@ -1,9 +1,11 @@
+'use client'
+
 import type { ReactElement, ReactNode } from 'react'
 import { ChevronRight, RotateCw, TriangleAlert } from 'lucide-react'
-import { Button } from '@/shared/ui/primitives/button'
-import { cn } from '@/shared/lib/utils'
-import { CopyButton } from '@/shared/ui/common/CopyButton'
-import { errorDetails } from './errors'
+import { Button } from '../primitives/button.js'
+import { cn } from '../lib/utils.js'
+import { CopyButton } from '../common/CopyButton.js'
+import { errorDetails } from './errors.js'
 
 /** "Technical details": the raw error behind a disclosure, selectable and copyable for a report. */
 export function ErrorDetails({

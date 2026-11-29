@@ -1,7 +1,9 @@
+'use client'
+
 import * as React from 'react'
 import { RadioGroup as RadioGroupPrimitive } from 'radix-ui'
-import { cn } from '@/shared/lib/utils'
-import { useFieldControl } from '@/shared/ui/primitives/field'
+import { cn } from '../lib/utils.js'
+import { useFieldControl } from './field.js'
 
 /** Arrow keys move the choice. Label it with a Fieldset legend or aria-label. */
 function RadioGroup({

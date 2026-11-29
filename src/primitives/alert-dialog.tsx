@@ -1,8 +1,10 @@
+'use client'
+
 import * as React from 'react'
 import { AlertDialog as AlertDialogPrimitive } from 'radix-ui'
-import { cn } from '@/shared/lib/utils'
-import { useModalFocus } from '@/shared/lib/focus'
-import { Button } from '@/shared/ui/primitives/button'
+import { cn } from '../lib/utils.js'
+import { useModalFocus } from '../lib/focus.js'
+import { Button } from './button.js'
 
 function AlertDialog(
   props: React.ComponentProps<typeof AlertDialogPrimitive.Root>

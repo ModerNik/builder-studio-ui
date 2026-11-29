@@ -1,26 +1,33 @@
 import { useState, type ReactElement } from 'react'
-import { Field } from '@/shared/ui/primitives/field'
-import { Input } from '@/shared/ui/primitives/input'
-import { Label } from '@/shared/ui/primitives/label'
+import { Field } from '../../src/primitives/field'
+import { Input } from '../../src/primitives/input'
+import { Label } from '../../src/primitives/label'
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue
-} from '@/shared/ui/primitives/select'
-import { Textarea } from '@/shared/ui/primitives/textarea'
+} from '../../src/primitives/select'
+import { Textarea } from '../../src/primitives/textarea'
 import { Guidance, LONG, Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Forms', title: 'Field and label' }
 
 export default function FieldSection(): ReactElement {
   const [name, setName] = useState('watch tower!')
-  const error = /^[a-z0-9_-]+$/.test(name) ? undefined : 'Use lower-case letters, digits, - and _ only'
+  const error = /^[a-z0-9_-]+$/.test(name)
+    ? undefined
+    : 'Use lower-case letters, digits, - and _ only'
   return (
     <div className="flex flex-col gap-6">
       <div className="grid max-w-3xl gap-6 md:grid-cols-2">
-        <Field label="Build name" hint="Becomes the folder name under builds/" required error={error}>
+        <Field
+          label="Build name"
+          hint="Becomes the folder name under builds/"
+          required
+          error={error}
+        >
           <Input value={name} onChange={(e) => setName(e.target.value)} />
         </Field>
         <Field label="Minecraft version" hint="The engine targets this version">
@@ -56,9 +63,10 @@ export default function FieldSection(): ReactElement {
         </Specimen>
       </Specimens>
       <Guidance>
-        Field gives its control an id, aria-describedby (error, then hint), aria-invalid when there is an error
-        and aria-required when required. The asterisk is decorative; the control says “required” itself. Show
-        errors after the user leaves the field or submits, not on the first keystroke.
+        Field gives its control an id, aria-describedby (error, then hint), aria-invalid when there
+        is an error and aria-required when required. The asterisk is decorative; the control says
+        “required” itself. Show errors after the user leaves the field or submits, not on the first
+        keystroke.
       </Guidance>
     </div>
   )

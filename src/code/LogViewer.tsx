@@ -1,3 +1,5 @@
+'use client'
+
 import {
   useEffect,
   useLayoutEffect,
@@ -8,11 +10,11 @@ import {
   type ReactElement
 } from 'react'
 import { ArrowDown, ChevronDown, ChevronUp, Search, X } from 'lucide-react'
-import { Button } from '@/shared/ui/primitives/button'
-import { cn } from '@/shared/lib/utils'
-import { CopyButton } from '@/shared/ui/common/CopyButton'
-import { IconAction } from '@/shared/ui/common/Tip'
-import { findLines, follow, isNearBottom, lineTone, splitMatches, unseen } from './log'
+import { Button } from '../primitives/button.js'
+import { cn } from '../lib/utils.js'
+import { CopyButton } from '../common/CopyButton.js'
+import { IconAction } from '../common/Tip.js'
+import { findLines, follow, isNearBottom, lineTone, splitMatches, unseen } from './log.js'
 
 // shortcut: renders every kept line; past ~5k lines it keeps the tail. Virtualise if job logs grow larger.
 const MAX_LINES = 5000

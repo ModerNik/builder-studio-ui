@@ -1,5 +1,5 @@
 import { useState, type ReactElement } from 'react'
-import { Button } from '@/shared/ui/primitives/button'
+import { Button } from '../../src/primitives/button'
 import {
   Dialog,
   DialogBody,
@@ -10,10 +10,10 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger
-} from '@/shared/ui/primitives/dialog'
-import { Field } from '@/shared/ui/primitives/field'
-import { Input } from '@/shared/ui/primitives/input'
-import { Textarea } from '@/shared/ui/primitives/textarea'
+} from '../../src/primitives/dialog'
+import { Field } from '../../src/primitives/field'
+import { Input } from '../../src/primitives/input'
+import { Textarea } from '../../src/primitives/textarea'
 import { Guidance, LONG, Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Overlays', title: 'Dialog' }

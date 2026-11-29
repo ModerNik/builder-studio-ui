@@ -1,6 +1,6 @@
 // Layout helpers for the app-composite kit sections (not a section itself: ./sections only holds sections).
 import type { CSSProperties, ReactElement, ReactNode } from 'react'
-import { cn } from '@/shared/lib/utils'
+import { cn } from '../src/lib/utils'
 
 /** A sub-heading inside a section, one per component. */
 export function Sub({

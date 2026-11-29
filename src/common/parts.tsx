@@ -1,11 +1,13 @@
+'use client'
+
 // Small pieces the shell, layout and viewer kits share: the focus ring, an icon button sized from the
 // density tokens with the kit's Tooltip, and key caps.
 import { forwardRef, type ComponentProps, type ReactElement } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { cn } from '@/shared/lib/utils'
-import { formatKeys } from '@/shared/lib/shortcuts'
-import { Tip } from './Tip'
-import { chromeButton } from './styles'
+import { cn } from '../lib/utils.js'
+import { formatKeys } from '../lib/shortcuts.js'
+import { Tip } from './Tip.js'
+import { chromeButton } from './styles.js'
 
 export type TabBadgeTone = 'neutral' | 'attention' | 'running' | 'danger'
 

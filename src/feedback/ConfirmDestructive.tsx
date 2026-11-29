@@ -1,3 +1,5 @@
+'use client'
+
 import { useId, useState, type ReactElement, type ReactNode } from 'react'
 import {
   AlertDialog,
@@ -8,8 +10,8 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle
-} from '@/shared/ui/primitives/alert-dialog'
-import { Input } from '@/shared/ui/primitives/input'
+} from '../primitives/alert-dialog.js'
+import { Input } from '../primitives/input.js'
 
 /**
  * The one confirm every destructive action goes through. The title names the action and the object

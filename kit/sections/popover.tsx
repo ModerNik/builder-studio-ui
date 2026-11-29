@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react'
-import { Button } from '@/shared/ui/primitives/button'
-import { Field } from '@/shared/ui/primitives/field'
-import { NumberField } from '@/shared/ui/primitives/number-field'
-import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from '@/shared/ui/primitives/popover'
+import { Button } from '../../src/primitives/button'
+import { Field } from '../../src/primitives/field'
+import { NumberField } from '../../src/primitives/number-field'
+import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from '../../src/primitives/popover'
 import { Guidance, Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Overlays', title: 'Popover' }
@@ -40,15 +40,16 @@ export default function PopoverSection(): ReactElement {
               <Button variant="ghost">What is a part?</Button>
             </PopoverTrigger>
             <PopoverContent side="top" className="w-64 text-sm text-fg-secondary">
-              A part is a named group of blocks in build.py, such as the roof or the stair. Review picks
-              target parts.
+              A part is a named group of blocks in build.py, such as the roof or the stair. Review
+              picks target parts.
             </PopoverContent>
           </Popover>
         </Specimen>
       </Specimens>
       <Guidance>
-        Popovers hold small, optional settings next to their trigger. Esc or an outside click closes them and
-        focus returns to the trigger. Use a Dialog when the task needs the user’s full attention.
+        Popovers hold small, optional settings next to their trigger. Esc or an outside click closes
+        them and focus returns to the trigger. Use a Dialog when the task needs the user’s full
+        attention.
       </Guidance>
     </div>
   )

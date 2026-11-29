@@ -1,7 +1,9 @@
+'use client'
+
 import type { ReactElement, ReactNode } from 'react'
-import { cn } from '@/shared/lib/utils'
-import { STATE, type JobState } from './state'
-import { StatusDot } from './StatusDot'
+import { cn } from '../lib/utils.js'
+import { STATE, type JobState } from './state.js'
+import { StatusDot } from './StatusDot.js'
 
 /**
  * What is live right now (engine, assistant, a job) as a pill for a toolbar or a dock header.

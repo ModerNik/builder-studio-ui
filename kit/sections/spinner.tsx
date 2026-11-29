@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import { Spinner } from '@/shared/ui/primitives/spinner'
+import { Spinner } from '../../src/primitives/spinner'
 import { Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Display', title: 'Spinner' }

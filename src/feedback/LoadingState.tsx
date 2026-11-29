@@ -1,5 +1,7 @@
+'use client'
+
 import { useEffect, useState, type ReactElement } from 'react'
-import { cn } from '@/shared/lib/utils'
+import { cn } from '../lib/utils.js'
 
 const bone = 'rounded-sm bg-surface-hover motion-safe:animate-pulse'
 

@@ -1,7 +1,9 @@
+'use client'
+
 import * as React from 'react'
 import { CheckIcon, ChevronRightIcon, CircleIcon } from 'lucide-react'
 import { DropdownMenu as DropdownMenuPrimitive } from 'radix-ui'
-import { cn } from '@/shared/lib/utils'
+import { cn } from '../lib/utils.js'
 import {
   menuChoiceItem,
   menuContent,
@@ -10,7 +12,7 @@ import {
   menuLabel,
   menuSeparator,
   menuShortcut
-} from '@/shared/ui/primitives/menu-styles'
+} from './menu-styles.js'
 
 function DropdownMenu(
   props: React.ComponentProps<typeof DropdownMenuPrimitive.Root>

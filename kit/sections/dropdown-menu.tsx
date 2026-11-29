@@ -1,6 +1,6 @@
 import { useState, type ReactElement } from 'react'
 import { CopyIcon, FolderOpenIcon, MoreHorizontalIcon, PencilIcon, Trash2Icon } from 'lucide-react'
-import { Button } from '@/shared/ui/primitives/button'
+import { Button } from '../../src/primitives/button'
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -16,8 +16,8 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger
-} from '@/shared/ui/primitives/dropdown-menu'
-import { IconButton } from '@/shared/ui/primitives/icon-button'
+} from '../../src/primitives/dropdown-menu'
+import { IconButton } from '../../src/primitives/icon-button'
 import { Guidance, LONG, Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Overlays', title: 'Dropdown menu' }
@@ -117,9 +117,9 @@ export default function DropdownMenuSection(): ReactElement {
         </Specimen>
       </Specimens>
       <Guidance>
-        Arrow keys move, Right/Left open and close submenus, typing jumps to an item, Esc closes and returns
-        focus. Shortcuts shown in menus are hints; bind keys separately. Put destructive items last, after a
-        separator; confirm them with an AlertDialog when they cannot be undone.
+        Arrow keys move, Right/Left open and close submenus, typing jumps to an item, Esc closes and
+        returns focus. Shortcuts shown in menus are hints; bind keys separately. Put destructive
+        items last, after a separator; confirm them with an AlertDialog when they cannot be undone.
       </Guidance>
     </div>
   )

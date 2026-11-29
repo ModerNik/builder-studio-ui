@@ -1,5 +1,7 @@
+'use client'
+
 import * as React from 'react'
-import { cn } from '@/shared/lib/utils'
+import { cn } from '../lib/utils.js'
 
 /** A placeholder block while content loads. Pulses; static under reduced motion. Hidden from screen readers. */
 function Skeleton({ className, ...props }: React.ComponentProps<'div'>): React.ReactElement {

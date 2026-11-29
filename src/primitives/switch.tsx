@@ -1,7 +1,9 @@
+'use client'
+
 import * as React from 'react'
 import { Switch as SwitchPrimitive } from 'radix-ui'
-import { cn } from '@/shared/lib/utils'
-import { useFieldControl } from '@/shared/ui/primitives/field'
+import { cn } from '../lib/utils.js'
+import { useFieldControl } from './field.js'
 
 /** An on/off setting that applies at once. The thumb slides 12px (instant under reduced motion). */
 function Switch({

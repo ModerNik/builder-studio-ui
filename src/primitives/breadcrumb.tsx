@@ -1,7 +1,9 @@
+'use client'
+
 import * as React from 'react'
 import { ChevronRightIcon, MoreHorizontalIcon } from 'lucide-react'
 import { Slot } from 'radix-ui'
-import { cn } from '@/shared/lib/utils'
+import { cn } from '../lib/utils.js'
 
 function Breadcrumb({ ...props }: React.ComponentProps<'nav'>): React.ReactElement {
   return <nav aria-label="Breadcrumb" data-slot="breadcrumb" {...props} />
@@ -76,7 +78,10 @@ function BreadcrumbSeparator({
 }
 
 /** Stands for collapsed middle crumbs; wrap it in a DropdownMenuTrigger to reveal them. */
-function BreadcrumbEllipsis({ className, ...props }: React.ComponentProps<'span'>): React.ReactElement {
+function BreadcrumbEllipsis({
+  className,
+  ...props
+}: React.ComponentProps<'span'>): React.ReactElement {
   return (
     <span
       data-slot="breadcrumb-ellipsis"

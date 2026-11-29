@@ -7,13 +7,13 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator
-} from '@/shared/ui/primitives/breadcrumb'
+} from '../../src/primitives/breadcrumb'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger
-} from '@/shared/ui/primitives/dropdown-menu'
+} from '../../src/primitives/dropdown-menu'
 import { LONG, Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Navigation', title: 'Breadcrumb' }

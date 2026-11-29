@@ -1,9 +1,11 @@
+'use client'
+
 import * as React from 'react'
 import { MinusIcon, PlusIcon } from 'lucide-react'
-import { cn } from '@/shared/lib/utils'
-import { useFieldControl } from '@/shared/ui/primitives/field'
-import { inputSurface } from '@/shared/ui/primitives/input'
-import { clampNumber, parseNumber, type Limits } from '@/shared/ui/primitives/math'
+import { cn } from '../lib/utils.js'
+import { useFieldControl } from './field.js'
+import { inputSurface } from './input.js'
+import { clampNumber, parseNumber, type Limits } from './math.js'
 
 type NumberFieldProps = Omit<
   React.ComponentProps<'input'>,

@@ -1,16 +1,11 @@
+'use client'
+
 import * as React from 'react'
 import { ArrowDownIcon, ArrowUpDownIcon, ArrowUpIcon } from 'lucide-react'
-import { cn } from '@/shared/lib/utils'
-import { Checkbox } from '@/shared/ui/primitives/checkbox'
-import { Skeleton } from '@/shared/ui/primitives/skeleton'
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow
-} from '@/shared/ui/primitives/table'
+import { cn } from '../lib/utils.js'
+import { Checkbox } from './checkbox.js'
+import { Skeleton } from './skeleton.js'
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './table.js'
 
 type Column<T> = {
   key: string
@@ -66,7 +61,12 @@ function DataTable<T>({
     return [...rows].sort((a, b) => {
       const x = value(a)
       const y = value(b)
-      return sign * (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), undefined, { numeric: true }))
+      return (
+        sign *
+        (typeof x === 'number' && typeof y === 'number'
+          ? x - y
+          : String(x).localeCompare(String(y), undefined, { numeric: true }))
+      )
     })
   }, [rows, columns, sort])
 
@@ -83,7 +83,12 @@ function DataTable<T>({
   const span = columns.length + (selectable ? 1 : 0)
 
   return (
-    <Table dense={dense} aria-label={label} aria-busy={loading || undefined} containerClassName={cn('border border-border-default', className)}>
+    <Table
+      dense={dense}
+      aria-label={label}
+      aria-busy={loading || undefined}
+      containerClassName={cn('border border-border-default', className)}
+    >
       <TableHeader sticky>
         <TableRow className="hover:bg-transparent">
           {selectable && (
@@ -101,14 +106,28 @@ function DataTable<T>({
             return (
               <TableHead
                 key={c.key}
-                aria-sort={active === 'asc' ? 'ascending' : active === 'desc' ? 'descending' : c.sortValue ? 'none' : undefined}
+                aria-sort={
+                  active === 'asc'
+                    ? 'ascending'
+                    : active === 'desc'
+                      ? 'descending'
+                      : c.sortValue
+                        ? 'none'
+                        : undefined
+                }
                 className={cn(c.align === 'end' && 'text-end', c.className)}
               >
                 {c.sortValue ? (
                   <button
                     type="button"
                     onClick={() =>
-                      setSort(active === 'asc' ? { key: c.key, dir: 'desc' } : active === 'desc' ? undefined : { key: c.key, dir: 'asc' })
+                      setSort(
+                        active === 'asc'
+                          ? { key: c.key, dir: 'desc' }
+                          : active === 'desc'
+                            ? undefined
+                            : { key: c.key, dir: 'asc' }
+                      )
                     }
                     className={cn(
                       'focus-ring -mx-1 inline-flex cursor-pointer items-center gap-1 rounded-xs px-1 can-hover:text-fg',

@@ -1,14 +1,12 @@
+'use client'
+
 // Two resizable panes with preset proportions. Narrower than `stackBelow` (its own width, not the window's)
 // the panes stack, so a split inside a dock or a sheet behaves like one on a phone.
 import { useRef, type ReactElement, type ReactNode } from 'react'
-import { cn } from '@/shared/lib/utils'
-import { focusRing } from '@/shared/ui/common/styles'
-import { remPx, useContainerWidth } from '@/shared/lib/layout'
-import {
-  ResizableHandle,
-  ResizablePanel,
-  ResizablePanelGroup
-} from '@/shared/ui/primitives/resizable'
+import { cn } from '../lib/utils.js'
+import { focusRing } from '../common/styles.js'
+import { remPx, useContainerWidth } from '../lib/layout.js'
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '../primitives/resizable.js'
 
 type Size = string
 // a pane scrolls on its own, so it takes focus for keyboard scrolling (axe scrollable-region-focusable)

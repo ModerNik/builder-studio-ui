@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react'
 import { Trash2Icon } from 'lucide-react'
-import { Button } from '@/shared/ui/primitives/button'
-import { VisuallyHidden } from '@/shared/ui/primitives/visually-hidden'
+import { Button } from '../../src/primitives/button'
+import { VisuallyHidden } from '../../src/primitives/visually-hidden'
 import { Guidance } from '../specimen'
 
 export const meta = { group: 'Display', title: 'Visually hidden' }
@@ -15,8 +15,9 @@ export default function VisuallyHiddenSection(): ReactElement {
         <VisuallyHidden> version 13 of watchtower</VisuallyHidden>
       </Button>
       <Guidance>
-        Adds words for screen readers only: here the button reads “Delete version 13 of watchtower”. Use it for
-        dialog titles the design does not show and for context a sighted user gets from layout.
+        Adds words for screen readers only: here the button reads “Delete version 13 of watchtower”.
+        Use it for dialog titles the design does not show and for context a sighted user gets from
+        layout.
       </Guidance>
     </div>
   )

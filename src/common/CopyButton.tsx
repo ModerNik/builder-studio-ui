@@ -1,8 +1,10 @@
+'use client'
+
 import type { ReactElement } from 'react'
 import { Check, Copy } from 'lucide-react'
-import { cn } from '@/shared/lib/utils'
-import { useCopy } from './copy'
-import { IconAction } from './Tip'
+import { cn } from '../lib/utils.js'
+import { useCopy } from './copy.js'
+import { IconAction } from './Tip.js'
 
 /** Copy icon button; turns into a check and announces "Copied" for a moment. */
 export function CopyButton({

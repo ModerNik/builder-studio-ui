@@ -1,6 +1,8 @@
+'use client'
+
 import * as React from 'react'
 import { Loader2Icon } from 'lucide-react'
-import { cn } from '@/shared/lib/utils'
+import { cn } from '../lib/utils.js'
 
 /** A spinning ring that means work is happening. Under reduced motion it stands still; pair it with text. */
 function Spinner({

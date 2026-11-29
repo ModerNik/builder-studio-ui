@@ -1,3 +1,5 @@
+'use client'
+
 import * as React from 'react'
 import {
   CircleCheckIcon,
@@ -8,7 +10,7 @@ import {
   XIcon
 } from 'lucide-react'
 import { Toaster as Sonner, type ToasterProps } from 'sonner'
-import { useResolvedTheme } from '@/shared/lib/theme'
+import { useResolvedTheme } from '../lib/theme.js'
 
 // Toasts sit on the overlay surface; the type shows as a coloured icon plus its words, never colour alone.
 const Toaster = ({ toastOptions, ...props }: ToasterProps): React.ReactElement => {
@@ -24,7 +26,9 @@ const Toaster = ({ toastOptions, ...props }: ToasterProps): React.ReactElement =
         info: <InfoIcon className="size-4 text-info-text" />,
         warning: <TriangleAlertIcon className="size-4 text-warning-text" />,
         error: <OctagonXIcon className="size-4 text-danger-text" />,
-        loading: <Loader2Icon className="size-4 animate-spin text-fg-muted motion-reduce:animate-none" />,
+        loading: (
+          <Loader2Icon className="size-4 animate-spin text-fg-muted motion-reduce:animate-none" />
+        ),
         close: <XIcon className="size-3" />
       }}
       style={

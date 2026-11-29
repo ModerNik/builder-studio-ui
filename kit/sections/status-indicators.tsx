@@ -1,9 +1,9 @@
 import type { ReactElement } from 'react'
 import { CircleCheck, KeyRound, Unplug } from 'lucide-react'
-import { JOB_STATES, STATE } from '@/shared/ui/status/state'
-import { StatusDot } from '@/shared/ui/status/StatusDot'
-import { StatusBadge } from '@/shared/ui/status/StatusBadge'
-import { LiveStatusPill } from '@/shared/ui/status/LiveStatusPill'
+import { JOB_STATES, STATE } from '../../src/status/state'
+import { StatusDot } from '../../src/status/StatusDot'
+import { StatusBadge } from '../../src/status/StatusBadge'
+import { LiveStatusPill } from '../../src/status/LiveStatusPill'
 import { Cell, Grid, Sub } from '../composites-demo'
 
 export const meta = { group: 'Status', title: 'Status indicators' }

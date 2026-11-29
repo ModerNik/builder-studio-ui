@@ -1,6 +1,6 @@
 import { useState, type ReactElement } from 'react'
 import { FileIcon } from 'lucide-react'
-import { Chip, RemovableChip } from '@/shared/ui/primitives/chip'
+import { Chip, RemovableChip } from '../../src/primitives/chip'
 import { forceFocus, LONG, RTL_TEXT, Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Display', title: 'Chip' }
@@ -47,7 +47,11 @@ export default function ChipSection(): ReactElement {
         <Specimen label="attachments (long name truncates)" className="max-w-80">
           <div className="flex max-w-full flex-wrap gap-1.5">
             {files.map((f) => (
-              <RemovableChip key={f} className="max-w-60" onRemove={() => setFiles(files.filter((x) => x !== f))}>
+              <RemovableChip
+                key={f}
+                className="max-w-60"
+                onRemove={() => setFiles(files.filter((x) => x !== f))}
+              >
                 <FileIcon aria-hidden />
                 {f}
               </RemovableChip>

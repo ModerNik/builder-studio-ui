@@ -1,6 +1,6 @@
 import { useRef, type ReactElement } from 'react'
-import { PageOutline } from '@/shared/ui/layout/PageOutline'
-import { jumpToHeading, useHeadingInView, type OutlineItem } from '@/shared/ui/layout/outline'
+import { PageOutline } from '../../src/layout/PageOutline'
+import { jumpToHeading, useHeadingInView, type OutlineItem } from '../../src/layout/outline'
 import { Guidance, Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Layout', title: 'On this page' }

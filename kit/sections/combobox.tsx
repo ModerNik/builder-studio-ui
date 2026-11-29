@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactElement } from 'react'
-import { Combobox, type ComboboxOption } from '@/shared/ui/primitives/combobox'
-import { Field } from '@/shared/ui/primitives/field'
+import { Combobox, type ComboboxOption } from '../../src/primitives/combobox'
+import { Field } from '../../src/primitives/field'
 import { Guidance, Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Forms', title: 'Combobox' }
@@ -22,7 +22,12 @@ const blocks: ComboboxOption[] = [
   description: `minecraft:${id}`,
   keywords: [id]
 }))
-blocks.push({ value: 'barrier', label: 'Barrier', description: 'Not allowed in builds', disabled: true })
+blocks.push({
+  value: 'barrier',
+  label: 'Barrier',
+  description: 'Not allowed in builds',
+  disabled: true
+})
 
 export default function ComboboxSection(): ReactElement {
   const [block, setBlock] = useState<string | null>('cut_copper')
@@ -62,7 +67,13 @@ export default function ComboboxSection(): ReactElement {
           />
         </Specimen>
         <Specimen label="disabled">
-          <Combobox aria-label="Disabled" options={blocks} value="lantern" onValueChange={() => {}} disabled />
+          <Combobox
+            aria-label="Disabled"
+            options={blocks}
+            value="lantern"
+            onValueChange={() => {}}
+            disabled
+          />
         </Specimen>
         <Specimen label="in a Field with an error">
           <Field label="Roof block" error="Pick a block for the roof" required className="w-full">
@@ -70,13 +81,19 @@ export default function ComboboxSection(): ReactElement {
           </Field>
         </Specimen>
         <Specimen label="empty list">
-          <Combobox aria-label="Empty" options={[]} value={null} onValueChange={() => {}} emptyText="No blocks in this palette" />
+          <Combobox
+            aria-label="Empty"
+            options={[]}
+            value={null}
+            onValueChange={() => {}}
+            emptyText="No blocks in this palette"
+          />
         </Specimen>
       </Specimens>
       <Guidance>
-        Opens on Enter, Space or click; type to filter, arrows to move, Enter to pick, Esc to close (focus
-        returns to the trigger). For async lists pass onSearchChange and loading, and supply the filtered
-        options yourself.
+        Opens on Enter, Space or click; type to filter, arrows to move, Enter to pick, Esc to close
+        (focus returns to the trigger). For async lists pass onSearchChange and loading, and supply
+        the filtered options yourself.
       </Guidance>
     </div>
   )

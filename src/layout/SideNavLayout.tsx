@@ -1,3 +1,5 @@
+'use client'
+
 // Settings-style layout: a side list of sections beside the content. Narrower than `collapseBelow` (its own
 // width) it either becomes a menu button naming the current section (`narrow="menu"`, Documentation) or
 // drills in (`narrow="drill"`, Settings on phone): a full-width section list, and each section opens on
@@ -5,9 +7,9 @@
 import { useEffect, useRef, useState, type ReactElement, type ReactNode } from 'react'
 import { DropdownMenu } from 'radix-ui'
 import { Check, ChevronDown, ChevronLeft, ChevronRight, type LucideIcon } from 'lucide-react'
-import { cn } from '@/shared/lib/utils'
-import { remPx, useContainerWidth } from '@/shared/lib/layout'
-import { chromeButton, menuContent, menuItem } from '@/shared/ui/common/styles'
+import { cn } from '../lib/utils.js'
+import { remPx, useContainerWidth } from '../lib/layout.js'
+import { chromeButton, menuContent, menuItem } from '../common/styles.js'
 
 export interface SideNavItem {
   id: string

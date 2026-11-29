@@ -1,7 +1,9 @@
+'use client'
+
 import * as React from 'react'
 import { CheckIcon, ChevronRightIcon, CircleIcon } from 'lucide-react'
 import { Menubar as MenubarPrimitive } from 'radix-ui'
-import { cn } from '@/shared/lib/utils'
+import { cn } from '../lib/utils.js'
 import {
   menuChoiceItem,
   menuContent,
@@ -10,7 +12,7 @@ import {
   menuLabel,
   menuSeparator,
   menuShortcut
-} from '@/shared/ui/primitives/menu-styles'
+} from './menu-styles.js'
 
 /** A desktop-style menu bar: arrow keys move between menus. Give it an aria-label. */
 function Menubar({
@@ -26,7 +28,9 @@ function Menubar({
   )
 }
 
-function MenubarMenu(props: React.ComponentProps<typeof MenubarPrimitive.Menu>): React.ReactElement {
+function MenubarMenu(
+  props: React.ComponentProps<typeof MenubarPrimitive.Menu>
+): React.ReactElement {
   return <MenubarPrimitive.Menu data-slot="menubar-menu" {...props} />
 }
 
@@ -46,7 +50,9 @@ function MenubarTrigger({
   )
 }
 
-function MenubarGroup(props: React.ComponentProps<typeof MenubarPrimitive.Group>): React.ReactElement {
+function MenubarGroup(
+  props: React.ComponentProps<typeof MenubarPrimitive.Group>
+): React.ReactElement {
   return <MenubarPrimitive.Group data-slot="menubar-group" {...props} />
 }
 
@@ -184,7 +190,10 @@ function MenubarSeparator({
 }
 
 /** The shortcut at the end of a row, e.g. "Ctrl+D". Decorative: the app binds keys elsewhere. */
-function MenubarShortcut({ className, ...props }: React.ComponentProps<'span'>): React.ReactElement {
+function MenubarShortcut({
+  className,
+  ...props
+}: React.ComponentProps<'span'>): React.ReactElement {
   return <span data-slot="menubar-shortcut" className={cn(menuShortcut, className)} {...props} />
 }
 

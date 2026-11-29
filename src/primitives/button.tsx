@@ -1,8 +1,10 @@
+'use client'
+
 import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { Slot } from 'radix-ui'
-import { cn } from '@/shared/lib/utils'
-import { Spinner } from '@/shared/ui/primitives/spinner'
+import { cn } from '../lib/utils.js'
+import { Spinner } from './spinner.js'
 
 // Sizes come from the density tokens, so coarse pointers get 44px targets without a prop.
 // Press is colour-only, except primary, which scales to --press-scale-primary (1 under reduced motion).

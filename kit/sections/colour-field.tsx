@@ -1,7 +1,7 @@
 import { useState, type ReactElement } from 'react'
-import { ColourField } from '@/shared/ui/primitives/colour-field'
-import { Field } from '@/shared/ui/primitives/field'
-import { Swatch } from '@/shared/ui/data/values'
+import { ColourField } from '../../src/primitives/colour-field'
+import { Field } from '../../src/primitives/field'
+import { Swatch } from '../../src/data/values'
 import { Guidance, Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Forms', title: 'Color field' }

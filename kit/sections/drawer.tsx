@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import { Button } from '@/shared/ui/primitives/button'
+import { Button } from '../../src/primitives/button'
 import {
   Drawer,
   DrawerClose,
@@ -9,9 +9,9 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger
-} from '@/shared/ui/primitives/drawer'
-import { RadioGroup, RadioGroupItem } from '@/shared/ui/primitives/radio-group'
-import { Field } from '@/shared/ui/primitives/field'
+} from '../../src/primitives/drawer'
+import { RadioGroup, RadioGroupItem } from '../../src/primitives/radio-group'
+import { Field } from '../../src/primitives/field'
 import { Guidance } from '../specimen'
 
 export const meta = { group: 'Overlays', title: 'Drawer (bottom sheet)' }
@@ -46,8 +46,9 @@ export default function DrawerSection(): ReactElement {
         </DrawerContent>
       </Drawer>
       <Guidance>
-        For phones and tablets. Built on Dialog (focus trap, Esc, focus return), with a grab-handle visual.
-        Swipe-to-close is not built (no new dependency); a tap on the scrim or Cancel closes it.
+        For phones and tablets. Built on Dialog (focus trap, Esc, focus return), with a grab-handle
+        visual. Swipe-to-close is not built (no new dependency); a tap on the scrim or Cancel closes
+        it.
       </Guidance>
     </div>
   )

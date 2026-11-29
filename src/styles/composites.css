@@ -1,8 +1,7 @@
 /* Styles the kit components need beyond utilities: the Markdown prose variants.
-   Tokens only; main.css imports it once after the tokens. */
+   Tokens only; index.css imports it after the tokens. */
 
 /* Markdown prose: docs (DESIGN.md, docs pages), chat (assistant replies, plans), log (design log rounds).
-   The older .markdown rules in main.css stay for screens not yet on the kit.
    In the components layer, so utilities on the same element still win. */
 @layer components {
   .prose {

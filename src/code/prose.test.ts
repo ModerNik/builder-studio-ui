@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
-import { Prose } from './Prose'
+import { Prose } from './Prose.js'
 
 type Props = Parameters<typeof Prose>[0]
 const html = (children: string, components?: Props['components']): string => {

@@ -1,6 +1,8 @@
+'use client'
+
 import * as React from 'react'
 import { Avatar as AvatarPrimitive } from 'radix-ui'
-import { cn } from '@/shared/lib/utils'
+import { cn } from '../lib/utils.js'
 
 const sizes = { sm: 'size-5 text-2xs', default: 'size-7 text-xs', lg: 'size-10 text-md' }
 

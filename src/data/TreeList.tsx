@@ -1,7 +1,9 @@
+'use client'
+
 import { useMemo, useRef, useState, type ReactElement, type ReactNode } from 'react'
 import { ChevronRight, type LucideIcon } from 'lucide-react'
-import { cn } from '@/shared/lib/utils'
-import { treeKey, visibleRows, type TreeNode } from './tree'
+import { cn } from '../lib/utils.js'
+import { treeKey, visibleRows, type TreeNode } from './tree.js'
 
 export type TreeItem = TreeNode & {
   icon?: LucideIcon

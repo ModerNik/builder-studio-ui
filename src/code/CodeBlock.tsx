@@ -1,8 +1,10 @@
+'use client'
+
 import { useState, type ReactElement } from 'react'
 import { WrapText } from 'lucide-react'
-import { cn } from '@/shared/lib/utils'
-import { CopyButton } from '@/shared/ui/common/CopyButton'
-import { Tip } from '@/shared/ui/common/Tip'
+import { cn } from '../lib/utils.js'
+import { CopyButton } from '../common/CopyButton.js'
+import { Tip } from '../common/Tip.js'
 
 /**
  * Read-only code or file text: a title bar with the file or language, a wrap toggle and copy,

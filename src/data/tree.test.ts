@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { branchIds, treeKey, visibleRows, type TreeNode } from './tree'
+import { branchIds, treeKey, visibleRows, type TreeNode } from './tree.js'
 
 const tree: TreeNode[] = [
   {

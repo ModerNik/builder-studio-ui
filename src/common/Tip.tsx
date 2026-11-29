@@ -1,9 +1,11 @@
+'use client'
+
 // Tooltip and labelled icon button for the composites, on the kit's Tooltip.
 import type { ComponentProps, ReactElement, ReactNode } from 'react'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/shared/ui/primitives/tooltip'
+import { Tooltip, TooltipContent, TooltipTrigger } from '../primitives/tooltip.js'
 import type { LucideIcon } from 'lucide-react'
-import { Button } from '@/shared/ui/primitives/button'
-import { cn } from '@/shared/lib/utils'
+import { Button } from '../primitives/button.js'
+import { cn } from '../lib/utils.js'
 
 export function Tip({
   label,

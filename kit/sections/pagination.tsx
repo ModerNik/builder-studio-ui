@@ -1,5 +1,5 @@
 import { useState, type ReactElement } from 'react'
-import { Pagination } from '@/shared/ui/primitives/pagination'
+import { Pagination } from '../../src/primitives/pagination'
 import { Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Navigation', title: 'Pagination' }

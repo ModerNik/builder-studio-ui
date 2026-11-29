@@ -1,8 +1,10 @@
+'use client'
+
 import type { ReactElement, ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { cn } from '@/shared/lib/utils'
-import { STATE, TONE, type JobState, type Tone } from './state'
-import { StatusDot } from './StatusDot'
+import { cn } from '../lib/utils.js'
+import { STATE, TONE, type JobState, type Tone } from './state.js'
+import { StatusDot } from './StatusDot.js'
 
 type Props =
   | { state: JobState; children?: ReactNode; className?: string }

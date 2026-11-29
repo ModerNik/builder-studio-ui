@@ -1,9 +1,11 @@
+'use client'
+
 // "On this page": the page's h2–h4 as links, the heading in view marked. The screen shows it from 1280px
 // (Documentation, Design log); pair it with useHeadingInView and jumpToHeading from ./outline.
 import type { ReactElement } from 'react'
-import { cn } from '@/shared/lib/utils'
-import { focusRing } from '@/shared/ui/common/styles'
-import type { OutlineItem } from './outline'
+import { cn } from '../lib/utils.js'
+import { focusRing } from '../common/styles.js'
+import type { OutlineItem } from './outline.js'
 
 const INDENT = { 2: 'ps-3', 3: 'ps-6', 4: 'ps-9' } as const
 

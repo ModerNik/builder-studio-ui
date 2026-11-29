@@ -8,7 +8,7 @@ import {
   TableHead,
   TableHeader,
   TableRow
-} from '@/shared/ui/primitives/table'
+} from '../../src/primitives/table'
 import { Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Display', title: 'Table' }

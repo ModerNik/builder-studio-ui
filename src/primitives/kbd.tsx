@@ -1,5 +1,7 @@
+'use client'
+
 import * as React from 'react'
-import { cn } from '@/shared/lib/utils'
+import { cn } from '../lib/utils.js'
 
 function Kbd({ className, ...props }: React.ComponentProps<'kbd'>): React.ReactElement {
   return (

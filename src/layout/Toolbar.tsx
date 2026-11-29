@@ -1,12 +1,14 @@
+'use client'
+
 // A toolbar of groups (one tab stop, arrow keys inside). `wrap` lets groups flow onto more rows; `overflow`
 // keeps one row and moves the groups that do not fit, from the end, into a More menu, measured by the
 // toolbar's own width so it works the same in a dock, a sheet or a full window.
 import { Fragment, useRef, type ComponentProps, type ReactElement, type ReactNode } from 'react'
 import { DropdownMenu, Toolbar as RToolbar } from 'radix-ui'
 import { Ellipsis } from 'lucide-react'
-import { cn } from '@/shared/lib/utils'
-import { remPx, tokenPx, useFit } from '@/shared/lib/layout'
-import { chromeButton, menuContent } from '@/shared/ui/common/styles'
+import { cn } from '../lib/utils.js'
+import { remPx, tokenPx, useFit } from '../lib/layout.js'
+import { chromeButton, menuContent } from '../common/styles.js'
 
 export interface ToolbarGroup {
   id: string

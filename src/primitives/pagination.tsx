@@ -1,8 +1,10 @@
+'use client'
+
 import * as React from 'react'
 import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from 'lucide-react'
-import { cn } from '@/shared/lib/utils'
-import { Button } from '@/shared/ui/primitives/button'
-import { pageWindow } from '@/shared/ui/primitives/math'
+import { cn } from '../lib/utils.js'
+import { Button } from './button.js'
+import { pageWindow } from './math.js'
 
 /** Page buttons with previous and next. Pages are 1-based. */
 function Pagination({
@@ -23,19 +25,18 @@ function Pagination({
       className={cn('flex items-center gap-1', className)}
       {...props}
     >
-      <Button
-        variant="ghost"
-        size="sm"
-        disabled={page <= 1}
-        onClick={() => onPageChange(page - 1)}
-      >
+      <Button variant="ghost" size="sm" disabled={page <= 1} onClick={() => onPageChange(page - 1)}>
         <ChevronLeftIcon aria-hidden className="rtl:rotate-180" />
         Previous
       </Button>
       <ul className="flex items-center gap-0.5">
         {pageWindow(page, pageCount).map((p, i) =>
           p == null ? (
-            <li key={`gap-${i}`} aria-hidden className="flex size-(--density-control-sm) items-center justify-center text-fg-muted">
+            <li
+              key={`gap-${i}`}
+              aria-hidden
+              className="flex size-(--density-control-sm) items-center justify-center text-fg-muted"
+            >
               <MoreHorizontalIcon className="size-4" />
             </li>
           ) : (

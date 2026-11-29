@@ -1,5 +1,5 @@
 import { useState, type ReactElement } from 'react'
-import { DropOverlay } from '@/shared/ui/feedback/DropOverlay'
+import { DropOverlay } from '../../src/feedback/DropOverlay'
 import { Guidance, Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Feedback', title: 'Drop overlay' }

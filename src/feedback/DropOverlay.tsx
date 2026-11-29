@@ -1,9 +1,11 @@
+'use client'
+
 // The drop overlay: a dashed verdigris ring over a drop target while files or links are dragged over it,
 // naming what will be added and where it goes. Place it inside a `relative` target; it never takes the
 // pointer, so the drop lands on the target underneath.
 import type { ReactElement } from 'react'
 import { Upload } from 'lucide-react'
-import { cn } from '@/shared/lib/utils'
+import { cn } from '../lib/utils.js'
 
 export function DropOverlay({
   active,

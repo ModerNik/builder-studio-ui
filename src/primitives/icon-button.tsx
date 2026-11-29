@@ -1,7 +1,9 @@
+'use client'
+
 import * as React from 'react'
-import { Button, type ButtonProps } from '@/shared/ui/primitives/button'
-import { Shortcut } from '@/shared/ui/primitives/kbd'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/shared/ui/primitives/tooltip'
+import { Button, type ButtonProps } from './button.js'
+import { Shortcut } from './kbd.js'
+import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip.js'
 
 type IconButtonProps = Omit<ButtonProps, 'size' | 'aria-label' | 'title' | 'asChild'> & {
   /** Required: the accessible name and the tooltip text. */

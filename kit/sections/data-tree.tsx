@@ -1,7 +1,7 @@
 import { useState, type ReactElement } from 'react'
 import { Bot, Box, FileCode } from 'lucide-react'
-import { TreeList, type TreeItem } from '@/shared/ui/data/TreeList'
-import { StatusDot } from '@/shared/ui/status/StatusDot'
+import { TreeList, type TreeItem } from '../../src/data/TreeList'
+import { StatusDot } from '../../src/status/StatusDot'
 import { Cell, Grid, Sub, Touch } from '../composites-demo'
 
 export const meta = { group: 'Data display', title: 'Tree list' }

@@ -1,6 +1,8 @@
+'use client'
+
 import * as React from 'react'
 import { Slider as SliderPrimitive } from 'radix-ui'
-import { cn } from '@/shared/lib/utils'
+import { cn } from '../lib/utils.js'
 
 type SliderProps = React.ComponentProps<typeof SliderPrimitive.Root> & {
   /** Shows the current value after the track, formatted by formatValue. */

@@ -5,8 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /* Builder Studio design tokens: direction A · Deepslate & Copper (docs/DESIGN.md is the reference).
-   The generic half of the kit, imported by main.css after tailwindcss; app-only rules stay in main.css.
-   Light values on :root, dark on .dark (the default: index.html ships class="dark").
+   Imported through index.css after tailwindcss. Light values on :root, dark on .dark (on <html>).
    Contrast pairs are pinned by tokens.test.ts. */
 
 /* Theme-independent scales: type, radius, motion, layers, breakpoints, layout sizes (also Tailwind's theme) */

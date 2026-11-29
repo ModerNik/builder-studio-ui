@@ -1,14 +1,14 @@
 import type { ReactElement } from 'react'
 import { ChevronDownIcon, MinusIcon, PlusIcon } from 'lucide-react'
-import { Button } from '@/shared/ui/primitives/button'
-import { ButtonGroup } from '@/shared/ui/primitives/button-group'
+import { Button } from '../../src/primitives/button'
+import { ButtonGroup } from '../../src/primitives/button-group'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger
-} from '@/shared/ui/primitives/dropdown-menu'
-import { IconButton } from '@/shared/ui/primitives/icon-button'
+} from '../../src/primitives/dropdown-menu'
+import { IconButton } from '../../src/primitives/icon-button'
 import { Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Actions', title: 'Button group' }
@@ -28,7 +28,11 @@ export default function ButtonGroupSection(): ReactElement {
           <Button>Export</Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <IconButton label="More export options" variant="default" className="border-s border-s-accent-on-solid/25">
+              <IconButton
+                label="More export options"
+                variant="default"
+                className="border-s border-s-accent-on-solid/25"
+              >
                 <ChevronDownIcon />
               </IconButton>
             </DropdownMenuTrigger>

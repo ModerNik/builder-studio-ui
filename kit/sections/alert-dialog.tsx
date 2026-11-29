@@ -12,8 +12,8 @@ import {
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger
-} from '@/shared/ui/primitives/alert-dialog'
-import { Button } from '@/shared/ui/primitives/button'
+} from '../../src/primitives/alert-dialog'
+import { Button } from '../../src/primitives/button'
 import { Guidance, Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Overlays', title: 'Alert dialog' }
@@ -65,9 +65,9 @@ export default function AlertDialogSection(): ReactElement {
         </Specimen>
       </Specimens>
       <Guidance>
-        For decisions that cannot be undone. Focus starts on Cancel, outside clicks do nothing, Esc cancels.
-        Title asks the question with the object’s name; the action button repeats the verb (“Delete build”),
-        never “OK” or “Yes”.
+        For decisions that cannot be undone. Focus starts on Cancel, outside clicks do nothing, Esc
+        cancels. Title asks the question with the object’s name; the action button repeats the verb
+        (“Delete build”), never “OK” or “Yes”.
       </Guidance>
     </div>
   )

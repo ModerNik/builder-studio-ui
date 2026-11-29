@@ -1,7 +1,9 @@
+'use client'
+
 import * as React from 'react'
 import { XIcon } from 'lucide-react'
-import { cn } from '@/shared/lib/utils'
-import { useFieldControl } from '@/shared/ui/primitives/field'
+import { cn } from '../lib/utils.js'
+import { useFieldControl } from './field.js'
 
 // The well every text control shares: sunken fill, strong border (3:1), danger border when invalid.
 const inputSurface =
@@ -19,7 +21,14 @@ type InputProps = React.ComponentProps<'input'> & {
 }
 
 /** A one-line text input. With leading, trailing or onClear it becomes a group, and className styles the group. */
-function Input({ className, type, leading, trailing, onClear, ...rest }: InputProps): React.ReactElement {
+function Input({
+  className,
+  type,
+  leading,
+  trailing,
+  onClear,
+  ...rest
+}: InputProps): React.ReactElement {
   const props = useFieldControl(rest)
   const plain = leading == null && trailing == null && !onClear
   if (plain)
@@ -36,7 +45,8 @@ function Input({ className, type, leading, trailing, onClear, ...rest }: InputPr
         {...props}
       />
     )
-  const clearable = !!onClear && props.value != null && props.value !== '' && !props.readOnly && !props.disabled
+  const clearable =
+    !!onClear && props.value != null && props.value !== '' && !props.readOnly && !props.disabled
   return (
     <div
       data-slot="input-group"

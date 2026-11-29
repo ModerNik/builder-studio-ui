@@ -1,8 +1,10 @@
+'use client'
+
 import type { ReactElement, ReactNode } from 'react'
 import { CircleCheck, Info, OctagonAlert, TriangleAlert, X, type LucideIcon } from 'lucide-react'
-import { cn } from '@/shared/lib/utils'
-import { TONE } from '@/shared/ui/status/state'
-import { IconAction } from '@/shared/ui/common/Tip'
+import { cn } from '../lib/utils.js'
+import { TONE } from '../status/state.js'
+import { IconAction } from '../common/Tip.js'
 
 export type AlertTone = 'info' | 'success' | 'warning' | 'danger'
 

@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactElement } from 'react'
-import { Button } from '@/shared/ui/primitives/button'
-import { CodeBlock } from '@/shared/ui/code/CodeBlock'
-import { LogViewer } from '@/shared/ui/code/LogViewer'
+import { Button } from '../../src/primitives/button'
+import { CodeBlock } from '../../src/code/CodeBlock'
+import { LogViewer } from '../../src/code/LogViewer'
 import { Cell, Grid, Sub } from '../composites-demo'
 
 export const meta = { group: 'Code', title: 'Code block and log viewer' }

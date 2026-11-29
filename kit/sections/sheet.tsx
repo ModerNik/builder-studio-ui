@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react'
-import { Button } from '@/shared/ui/primitives/button'
-import { Field } from '@/shared/ui/primitives/field'
-import { Input } from '@/shared/ui/primitives/input'
+import { Button } from '../../src/primitives/button'
+import { Field } from '../../src/primitives/field'
+import { Input } from '../../src/primitives/input'
 import {
   Sheet,
   SheetClose,
@@ -11,8 +11,8 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger
-} from '@/shared/ui/primitives/sheet'
-import { Switch } from '@/shared/ui/primitives/switch'
+} from '../../src/primitives/sheet'
+import { Switch } from '../../src/primitives/switch'
 import { Guidance, Specimen, Specimens } from '../specimen'
 
 export const meta = { group: 'Overlays', title: 'Sheet' }

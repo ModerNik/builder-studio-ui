@@ -1,6 +1,8 @@
+'use client'
+
 import * as React from 'react'
 import { Separator as SeparatorPrimitive } from 'radix-ui'
-import { cn } from '@/shared/lib/utils'
+import { cn } from '../lib/utils.js'
 
 /** A hairline divider. Decorative by default; pass decorative={false} when it separates content for screen readers. */
 function Separator({

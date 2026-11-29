@@ -1,8 +1,10 @@
+'use client'
+
 import * as React from 'react'
 import { Dialog as DialogPrimitive } from 'radix-ui'
-import { cn } from '@/shared/lib/utils'
-import { useModalFocus } from '@/shared/lib/focus'
-import { DialogOverlay, ModalClose } from '@/shared/ui/primitives/dialog'
+import { cn } from '../lib/utils.js'
+import { useModalFocus } from '../lib/focus.js'
+import { DialogOverlay, ModalClose } from './dialog.js'
 
 function Sheet(props: React.ComponentProps<typeof DialogPrimitive.Root>): React.ReactElement {
   return <DialogPrimitive.Root data-slot="sheet" {...props} />

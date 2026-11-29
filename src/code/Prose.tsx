@@ -1,8 +1,10 @@
+'use client'
+
 import { memo, type ReactElement } from 'react'
 import Markdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { cn } from '@/shared/lib/utils'
-import { Link } from '@/shared/ui/primitives/link'
+import { cn } from '../lib/utils.js'
+import { Link } from '../primitives/link.js'
 
 const GFM = [remarkGfm]
 const VARIANT = { docs: 'prose-docs', chat: 'prose-chat', log: 'prose-log' } as const

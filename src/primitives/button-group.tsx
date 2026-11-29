@@ -1,5 +1,7 @@
+'use client'
+
 import * as React from 'react'
-import { cn } from '@/shared/lib/utils'
+import { cn } from '../lib/utils.js'
 
 /** Joins buttons into one control: shared edges, outer corners only. Give it an aria-label. */
 function ButtonGroup({
