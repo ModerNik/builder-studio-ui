@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { Command as CommandPrimitive } from 'cmdk'
+import { Command as CommandPrimitive, useCommandState } from 'cmdk'
 import { SearchIcon } from 'lucide-react'
 import { cn } from '../lib/utils.js'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './dialog.js'
@@ -151,12 +151,20 @@ function CommandGroup({
   )
 }
 
+// A plain line, not cmdk's role="separator": a listbox may only hold options and groups
 function CommandSeparator({
   className,
+  alwaysRender = false,
   ...props
-}: React.ComponentProps<typeof CommandPrimitive.Separator>): React.ReactElement {
+}: React.ComponentProps<'div'> & {
+  /** Keep the line while the list is filtered; by default it hides during a search. */
+  alwaysRender?: boolean
+}): React.ReactElement | null {
+  const searching = useCommandState((state) => state.search !== '')
+  if (searching && !alwaysRender) return null
   return (
-    <CommandPrimitive.Separator
+    <div
+      aria-hidden
       data-slot="command-separator"
       className={cn(menuSeparator, 'mx-0', className)}
       {...props}

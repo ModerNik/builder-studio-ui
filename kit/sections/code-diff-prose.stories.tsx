@@ -70,7 +70,7 @@ function CodeDiffProse(): ReactElement {
             <DiffView before={BEFORE} after={AFTER} label="builds/stone_watchtower/build.py" />
           </Cell>
           <Cell label="New file (Write), line numbers" surface="none">
-            <DiffView before="" after={AFTER} label="builds/stone_watchtower/build.py" numbers />
+            <DiffView before="" after={AFTER} label="builds/stone_watchtower/tower.py" numbers />
           </Cell>
         </Grid>
       </Sub>

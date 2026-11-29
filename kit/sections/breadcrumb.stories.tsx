@@ -41,7 +41,7 @@ function BreadcrumbSection(): ReactElement {
         </Breadcrumb>
       </Specimen>
       <Specimen label="collapsed middle + long page truncates" className="w-80">
-        <Breadcrumb className="w-full">
+        <Breadcrumb aria-label="Breadcrumb, collapsed" className="w-full">
           <BreadcrumbList>
             <BreadcrumbItem>
               <BreadcrumbLink href="#">Gallery</BreadcrumbLink>
@@ -69,7 +69,7 @@ function BreadcrumbSection(): ReactElement {
         </Breadcrumb>
       </Specimen>
       <Specimen label="RTL">
-        <Breadcrumb dir="rtl">
+        <Breadcrumb aria-label="Breadcrumb, right to left" dir="rtl">
           <BreadcrumbList>
             <BreadcrumbItem>
               <BreadcrumbLink href="#">גלריה</BreadcrumbLink>

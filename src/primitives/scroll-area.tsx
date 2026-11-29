@@ -8,6 +8,7 @@ import { cn } from '../lib/utils.js'
 function ScrollArea({
   className,
   children,
+  'aria-label': label,
   ...props
 }: React.ComponentProps<typeof ScrollAreaPrimitive.Root>): React.ReactElement {
   return (
@@ -18,6 +19,10 @@ function ScrollArea({
     >
       <ScrollAreaPrimitive.Viewport
         data-slot="scroll-area-viewport"
+        // keyboard users can scroll it even when nothing inside takes focus
+        tabIndex={0}
+        role={label ? 'region' : undefined}
+        aria-label={label}
         className="focus-ring size-full rounded-[inherit] focus-visible:outline-offset-[-2px]"
       >
         {children}

@@ -48,8 +48,8 @@ const preview: Preview = {
     layout: 'padded',
     // the page background is the theme's, so Storybook's own backgrounds stay off
     backgrounds: { disable: true },
-    // report accessibility violations in the a11y panel and in test runs without failing them yet
-    a11y: { test: 'todo' }
+    // accessibility violations fail the story's test run
+    a11y: { test: 'error' }
   }
 }
 

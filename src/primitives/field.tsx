@@ -98,7 +98,7 @@ function Field({
       >
         {orientation === 'vertical' ? (
           <>
-            <FieldLabel htmlFor={controlId} required={required}>
+            <FieldLabel id={`${controlId}-label`} htmlFor={controlId} required={required}>
               {label}
             </FieldLabel>
             {children}
@@ -108,6 +108,7 @@ function Field({
           <>
             <div className="flex h-5 items-center">{children}</div>
             <FieldLabel
+              id={`${controlId}-label`}
               htmlFor={controlId}
               required={required}
               className="min-h-5 text-base font-normal text-fg"

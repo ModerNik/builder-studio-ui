@@ -174,20 +174,25 @@ function DataProgress(): ReactElement {
             <Stepper steps={STEPS} onSelect={() => undefined} label="Setup steps" />
           </Cell>
           <Cell label="Vertical, a step skipped">
-            <Stepper steps={SKIPPED} label="Setup steps" />
+            <Stepper steps={SKIPPED} label="Setup steps, one skipped" />
           </Cell>
         </Grid>
         <Cell label="Vertical, compact: the 72px rail at tablet width, names in tooltips">
           <div className="w-18">
-            <Stepper steps={STEPS} compact onSelect={() => undefined} label="Setup steps" />
+            <Stepper
+              steps={STEPS}
+              compact
+              onSelect={() => undefined}
+              label="Setup steps, compact"
+            />
           </div>
         </Cell>
         <Cell label="Horizontal">
-          <Stepper steps={STEPS} orientation="horizontal" label="Setup steps" />
+          <Stepper steps={STEPS} orientation="horizontal" label="Setup steps, horizontal" />
         </Cell>
         <Cell label="Horizontal, narrow: numbers only">
           <Narrow width={18.75}>
-            <Stepper steps={STEPS} orientation="horizontal" label="Setup steps" />
+            <Stepper steps={STEPS} orientation="horizontal" label="Setup steps, narrow" />
           </Narrow>
         </Cell>
       </Sub>

@@ -36,7 +36,13 @@ function PageOutlineSection(): ReactElement {
         className="w-full"
       >
         <div className="flex h-96 w-full max-w-5xl gap-6 rounded-lg border border-border-subtle bg-surface p-0">
-          <div ref={pane} className="min-w-0 flex-1 overflow-auto p-6">
+          <div
+            ref={pane}
+            role="region"
+            aria-label="Article"
+            tabIndex={0}
+            className="min-w-0 flex-1 overflow-auto p-6"
+          >
             <article className="flex max-w-[68ch] flex-col gap-4">
               {ITEMS.map((h) => {
                 const Tag = H[h.level]
@@ -69,7 +75,7 @@ function PageOutlineSection(): ReactElement {
       </Specimen>
       <Specimens>
         <Specimen label="static: third heading in view" className="w-56">
-          <PageOutline items={ITEMS} current="kit-otp-engine" onJump={() => {}} />
+          <PageOutline items={ITEMS} current="kit-otp-engine" onJump={() => {}} label="Contents" />
         </Specimen>
         <Specimen label="no headings: renders nothing" className="w-56">
           <span className="text-sm text-fg-muted">
