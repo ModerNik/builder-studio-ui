@@ -308,7 +308,7 @@ M1 Calm. Durations: `duration-fast` 120ms (hover, press, colour), `duration-base
 
 ## Components
 
-The kit lives in `src/` of the `builder-studio-ui` package and is shown, every state in both themes, in its catalogue (`kit/sections/`). Builder Studio keeps its app-only components in its own repo. A component is designed here first, then added to the kit, then used in a screen; see "Working with the kit" below.
+The kit lives in `src/` of the `builder-studio-ui` package and is shown, every state in both themes, in its Storybook catalogue (`npm run storybook`, stories in `kit/sections/`). Builder Studio keeps its app-only components in its own repo. A component is designed here first, then added to the kit, then used in a screen; see "Working with the kit" below.
 
 ### Inventory
 
@@ -453,15 +453,15 @@ Short specs for the kit and screen parts. Sizes are the density tokens unless st
 Every screen of every product on this design system is built from these tokens and components, and everyone who works on them keeps this file and the kit up to date.
 
 - **Design system:** this file holds the rules, tokens and component list. The tokens live in `src/styles/tokens.css`, in both themes.
-- **UI kit:** the domain-free components in `src/`: `primitives/` and the family folders `feedback/`, `layout/`, `data/`, `code/`, `status/`, `common/`, plus the helpers in `lib/`. Products import them by path (`builder-studio-ui/primitives/button`) and the styles once (`builder-studio-ui/styles.css`). Each catalogue entry is one file in `kit/sections/` that exports `meta = { group, title }` and a default component.
+- **UI kit:** the domain-free components in `src/`: `primitives/` and the family folders `feedback/`, `layout/`, `data/`, `code/`, `status/`, `common/`, plus the helpers in `lib/`. Products import them by path (`builder-studio-ui/primitives/button`) and the styles once (`builder-studio-ui/styles.css`). Each catalogue entry is a Storybook story file, `kit/sections/<name>.stories.tsx`, titled `Group/Title`, whose story shows every state; the toolbar switches theme and density.
 
 When a product needs a component, variant or state the kit does not have, work in this order:
 
 1. **Design it** against this file: tokens only, density sizes, both themes, every state (default, hover, active, focus-visible, disabled, loading, invalid, selected, open and closed), coarse-pointer size, motion tokens with reduced motion, semantics and keyboard use. Add it to the inventory above. A new token goes into `tokens.css` for both themes and must pass `tokens.test.ts`.
-2. **Add it to the kit:** the component under `src/` with no app, IPC or framework-specific imports and `'use client'` on its first line, and a catalogue entry that shows every state. Release a new version.
+2. **Add it to the kit:** the component under `src/` with no app, IPC or framework-specific imports and `'use client'` on its first line, and a story that shows every state. Release a new version.
 3. **Use it** in the product. Screens compose kit components and do not style one-offs. A part that only one product needs stays in that product.
 
-Changing an existing component or token follows the same order, and this file, the component and its catalogue entry change together in one pull request.
+Changing an existing component or token follows the same order, and this file, the component and its story change together in one pull request.
 
 ESLint warns on pixel font sizes everywhere.
 

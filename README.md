@@ -35,8 +35,15 @@ The theme is the `dark` class on `<html>`; without it the light theme applies. C
 npm ci
 npm run typecheck
 npm run lint
-npm test
+npm test           # unit tests, plus every story rendered in Chromium (npx playwright install chromium once)
 npm run build      # dist/: one .js and .d.ts per source file
+npm run storybook  # the catalogue at http://localhost:6006: every component in every state
+```
+
+The Storybook toolbar switches the theme (Dark, Light) and density (Compact, Touch). Stories live in `kit/sections/`, one file per component family.
+
+```sh
+npm run build-storybook   # static catalogue in storybook-static/
 ```
 
 ## Licence
