@@ -34,15 +34,14 @@ export default defineConfig(
     }
   },
   {
-    // Kit sections export `meta` for the catalogue; primitives export their cva variants and field hook
-    files: ['kit/sections/*.tsx', 'src/primitives/*.tsx'],
+    // primitives export their cva variants and field hook
+    files: ['src/primitives/*.tsx'],
     rules: {
       'react-refresh/only-export-components': [
         'error',
         {
           allowConstantExport: true,
           allowExportNames: [
-            'meta',
             'badgeVariants',
             'buttonVariants',
             'linkVariants',
@@ -53,6 +52,11 @@ export default defineConfig(
         }
       ]
     }
+  },
+  {
+    // stories export their meta and story objects, not components
+    files: ['kit/**/*.stories.tsx', '.storybook/*.tsx'],
+    rules: { 'react-refresh/only-export-components': 'off' }
   },
   eslintPluginPrettier
 )
