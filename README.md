@@ -46,6 +46,16 @@ The Storybook toolbar switches the theme (Dark, Light) and density (Compact, Tou
 npm run build-storybook   # static catalogue in storybook-static/
 ```
 
+Pull requests into `development` and `main` run the same checks in CI (`.github/workflows/ci.yml`).
+
+## Release
+
+1. Merge a `release x.y.z` pull request from `development` into `main` (merge commit) that sets `version` in `package.json`.
+2. Tag main and push the tag: `git tag vx.y.z origin/main && git push origin vx.y.z`.
+3. `.github/workflows/release.yml` checks that the tag is on main and matches `package.json`, runs the checks, publishes to npm through trusted publishing with provenance, and drafts the GitHub release. Write the notes and publish the draft.
+
+The first version is published by hand (`npm publish`), because npm only lets a package trust a workflow once it exists. Then add this repository and `release.yml` as the trusted publisher in the package settings on npmjs.com. The workflow skips publishing a version that is already on npm.
+
 ## Licence
 
 AGPL-3.0-only with the additional terms in [legal/ADDITIONAL_TERMS.md](legal/ADDITIONAL_TERMS.md); see [NOTICE](NOTICE). The shadcn/ui-derived primitives keep their MIT notice in [legal/SHADCN-LICENSE.txt](legal/SHADCN-LICENSE.txt).
